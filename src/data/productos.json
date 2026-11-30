@@ -10291,7 +10291,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-11-30",
     "categorias": [
       "bandolera-dama"
     ],
@@ -16927,78 +16928,6 @@
           }
         ],
         "sku": "4730886-R2"
-      }
-    ]
-  },
-  {
-    "activo": false,
-    "actualizado": "2026-11-25",
-    "categorias": [
-      "bolsos"
-    ],
-    "descripcion": "Medidas aprox. (alto x largo x ancho): 30 x 52 x 26 cm",
-    "id": "bolso-impermeable",
-    "nombre": "bolso impermeable",
-    "origen": {
-      "proveedor": "chenson",
-      "ref": "4735034"
-    },
-    "precio": 215000,
-    "variantes": [
-      {
-        "color": "Negro",
-        "imagenes": [
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/6dc83d156774ce2d"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/6922a87f1b665db4"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/0df13048dedcc6b1"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/b2bde41d9e591cf9"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/f3b8a0fab699f01f"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/fea641bb187b0f59"
-          },
-          {
-            "anchos": [
-              300,
-              600
-            ],
-            "base": "catalogo/5d26ad16af91969e"
-          }
-        ],
-        "sku": "4735034-3"
       }
     ]
   },
@@ -36513,7 +36442,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-11-30",
     "categorias": [
       "carteras"
     ],
@@ -82429,7 +82359,8 @@
     ]
   },
   {
-    "actualizado": "2026-11-04",
+    "activo": false,
+    "actualizado": "2026-11-30",
     "categorias": [
       "mochila-para-notebook"
     ],
@@ -88253,7 +88184,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-11-30",
     "categorias": [
       "loncheras"
     ],
