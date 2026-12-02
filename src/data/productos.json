@@ -16400,6 +16400,99 @@
     ]
   },
   {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "bolsos"
+    ],
+    "id": "bolso-de-viaje-24",
+    "nombre": "bolso de viaje",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "4135359"
+    },
+    "precio": 158000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/562620b70a862490"
+          }
+        ],
+        "sku": "4135359-P"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4fea16bd84add203"
+          }
+        ],
+        "sku": "4135359-L"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b94dfa83b14fda43"
+          }
+        ],
+        "sku": "4135359-9X"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ba16b1ffc6566ea6"
+          }
+        ],
+        "sku": "4135359-E"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8281f7c800fe62d7"
+          }
+        ],
+        "sku": "4135359-3"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d3f5ab18f61e2f98"
+          }
+        ],
+        "sku": "4135359-M"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-09",
     "categorias": [
       "bolsos"
@@ -16928,6 +17021,77 @@
           }
         ],
         "sku": "4730886-R2"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-11-30",
+    "categorias": [
+      "bolsos"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 30 x 52 x 26 cm",
+    "id": "bolso-impermeable",
+    "nombre": "bolso impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "4735034"
+    },
+    "precio": 215000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6dc83d156774ce2d"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6922a87f1b665db4"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0df13048dedcc6b1"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b2bde41d9e591cf9"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f3b8a0fab699f01f"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/fea641bb187b0f59"
+          },
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5d26ad16af91969e"
+          }
+        ],
+        "sku": "4735034-3"
       }
     ]
   },
@@ -45248,6 +45412,99 @@
     ]
   },
   {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "cartucheras"
+    ],
+    "id": "cartuchera-39",
+    "nombre": "cartuchera",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1735358"
+    },
+    "precio": 35000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/33b7055d789faad9"
+          }
+        ],
+        "sku": "1735358-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/20b05adbbd3c666b"
+          }
+        ],
+        "sku": "1735358-9"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bb4f22dd99a81211"
+          }
+        ],
+        "sku": "1735358-E"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0a7841dbe0aff0fd"
+          }
+        ],
+        "sku": "1735358-2"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/41c35d1e7415d1d0"
+          }
+        ],
+        "sku": "1735358-P"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e3d14885264e29b7"
+          }
+        ],
+        "sku": "1735358-A"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-09",
     "categorias": [
       "cartucheras"
@@ -45286,6 +45543,140 @@
           }
         ],
         "sku": "1734199-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "cartucheras"
+    ],
+    "id": "cartuchera-40",
+    "nombre": "cartuchera",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653430"
+    },
+    "precio": 38000,
+    "variantes": [
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/52b078134597bfe2"
+          }
+        ],
+        "sku": "5653430-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/82bb4682ba6127bb"
+          }
+        ],
+        "sku": "5653430-C"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2d7d8e796c86b67c"
+          }
+        ],
+        "sku": "5653430-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2df53a0b59aaadb9"
+          }
+        ],
+        "sku": "5653430-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "cartucheras"
+    ],
+    "id": "cartuchera-41",
+    "nombre": "cartuchera",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653490"
+    },
+    "precio": 55000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c2ebffc27d5fd7f7"
+          }
+        ],
+        "sku": "5653490-P"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/799cbec07055b2b7"
+          }
+        ],
+        "sku": "5653490-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b4e9b3b960714591"
+          }
+        ],
+        "sku": "5653490-C"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e9cdfe21e5529c54"
+          }
+        ],
+        "sku": "5653490-3"
       }
     ]
   },
@@ -56050,6 +56441,73 @@
           }
         ],
         "sku": "MB70712-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "lonchera-termica-infantil"
+    ],
+    "id": "lonchera-termica-67",
+    "nombre": "lonchera térmica",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653415"
+    },
+    "precio": 129000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0fffad33e9db1ca9"
+          }
+        ],
+        "sku": "5653415-3"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/aa3d0149b3d6192c"
+          }
+        ],
+        "sku": "5653415-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/824d424984c0f588"
+          }
+        ],
+        "sku": "5653415-C"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7e5c15e96a5179d1"
+          }
+        ],
+        "sku": "5653415-P"
       }
     ]
   },
@@ -67451,6 +67909,73 @@
     ]
   },
   {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-con-ruedas-23",
+    "nombre": "mochila con ruedas",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653428"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4c3e50f505d2eaae"
+          }
+        ],
+        "sku": "5653428-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f78555cd7cfa32dc"
+          }
+        ],
+        "sku": "5653428-C"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/812724464eb6b9b9"
+          }
+        ],
+        "sku": "5653428-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c504249143cdce8b"
+          }
+        ],
+        "sku": "5653428-P"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "mochila-infantil"
@@ -70675,6 +71200,73 @@
           }
         ],
         "sku": "5658867-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-con-ruedas-reforzada-3",
+    "nombre": "mochila con ruedas reforzada",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653467"
+    },
+    "precio": 398000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/55c0904482dfd8e1"
+          }
+        ],
+        "sku": "5653467-P"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1dd6294ea56492e2"
+          }
+        ],
+        "sku": "5653467-3"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b672c33f29e43fc3"
+          }
+        ],
+        "sku": "5653467-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1fbbba670ce73359"
+          }
+        ],
+        "sku": "5653467-C"
       }
     ]
   },
@@ -77111,6 +77703,166 @@
     ]
   },
   {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-espaldera-grande-97",
+    "nombre": "mochila espaldera grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8735340"
+    },
+    "precio": 179000,
+    "variantes": [
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f85eb587246a3fa6"
+          }
+        ],
+        "sku": "8735340-9"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e30ee3453613d507"
+          }
+        ],
+        "sku": "8735340-E"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1abaa92cc61cd372"
+          }
+        ],
+        "sku": "8735340-2"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6c1a6b1ab869b158"
+          }
+        ],
+        "sku": "8735340-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b833da81531117da"
+          }
+        ],
+        "sku": "8735340-P"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/79853adf1df80860"
+          }
+        ],
+        "sku": "8735340-A"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-espaldera-grande-98",
+    "nombre": "mochila espaldera grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653481"
+    },
+    "precio": 179000,
+    "variantes": [
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/60ad64629cba841a"
+          }
+        ],
+        "sku": "5653481-C"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b83360c48f2afb6a"
+          }
+        ],
+        "sku": "5653481-7"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/cc45a4b8720230ed"
+          }
+        ],
+        "sku": "5653481-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2f0734514941ffcd"
+          }
+        ],
+        "sku": "5653481-P"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-08-26",
     "categorias": [
       "mochila-infantil"
@@ -82489,6 +83241,246 @@
     ]
   },
   {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "id": "mochila-impermeable-6",
+    "nombre": "mochila impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG86015"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Marron Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8459c1f5c82e020b"
+          }
+        ],
+        "sku": "CG86015-D"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/41202fcce8f64178"
+          }
+        ],
+        "sku": "CG86015-T"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c5ebba8f787d9022"
+          }
+        ],
+        "sku": "CG86015-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/fcdd3c2c6d1f16c6"
+          }
+        ],
+        "sku": "CG86015-P"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/58133be2154ca687"
+          }
+        ],
+        "sku": "CG86015-A"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "id": "mochila-impermeable-7",
+    "nombre": "mochila impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG86016"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/597126ec0d5070a0"
+          }
+        ],
+        "sku": "CG86016-3"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1d975ee47109541e"
+          }
+        ],
+        "sku": "CG86016-T"
+      },
+      {
+        "color": "Marron Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e51426328a92a31c"
+          }
+        ],
+        "sku": "CG86016-D"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/19fb93cddef41ef2"
+          }
+        ],
+        "sku": "CG86016-P"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/aec30227e591e136"
+          }
+        ],
+        "sku": "CG86016-A"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "id": "mochila-impermeable-8",
+    "nombre": "mochila impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG86017"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1bec52b7e5a827d7"
+          }
+        ],
+        "sku": "CG86017-P"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3bd42f73ac57fe1c"
+          }
+        ],
+        "sku": "CG86017-T"
+      },
+      {
+        "color": "Marron Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c2e712aae1af20ab"
+          }
+        ],
+        "sku": "CG86017-D"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c994f4791207a770"
+          }
+        ],
+        "sku": "CG86017-3"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9aa89d9d4d49cd00"
+          }
+        ],
+        "sku": "CG86017-A"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "bandolera-dama"
@@ -83378,6 +84370,73 @@
           }
         ],
         "sku": "CG85844-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-mediana-21",
+    "nombre": "mochila mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653434"
+    },
+    "precio": 159000,
+    "variantes": [
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1403c5137cf4e03e"
+          }
+        ],
+        "sku": "5653434-C"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/03affcbd5d83a341"
+          }
+        ],
+        "sku": "5653434-7"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bb4626f64c6bae5b"
+          }
+        ],
+        "sku": "5653434-3"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e2893150bb1cb353"
+          }
+        ],
+        "sku": "5653434-P"
       }
     ]
   },
@@ -85739,6 +86798,73 @@
           }
         ],
         "sku": "5457757-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-02",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "id": "mochila-pequena-6",
+    "nombre": "mochila pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "5653426"
+    },
+    "precio": 128000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/17b3e7cd0845d9a3"
+          }
+        ],
+        "sku": "5653426-P"
+      },
+      {
+        "color": "Celeste",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/eab715427862308f"
+          }
+        ],
+        "sku": "5653426-7"
+      },
+      {
+        "color": "Marron Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1a31e9f97fbde76e"
+          }
+        ],
+        "sku": "5653426-C"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/60859d384efa4bed"
+          }
+        ],
+        "sku": "5653426-3"
       }
     ]
   },
