@@ -13868,7 +13868,8 @@
     ]
   },
   {
-    "actualizado": "2026-08-26",
+    "activo": false,
+    "actualizado": "2026-12-05",
     "categorias": [
       "billeteras"
     ],
@@ -29945,7 +29946,8 @@
     ]
   },
   {
-    "actualizado": "2026-08-27",
+    "activo": false,
+    "actualizado": "2026-12-05",
     "categorias": [
       "carteras"
     ],
