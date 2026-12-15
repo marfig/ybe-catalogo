@@ -2023,7 +2023,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-26",
+    "activo": false,
+    "actualizado": "2026-12-15",
     "categorias": [
       "bandolera-dama"
     ],
@@ -4123,7 +4124,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-15",
     "categorias": [
       "bandolera-dama"
     ],
@@ -6009,7 +6011,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-15",
     "categorias": [
       "bandolera-dama"
     ],
@@ -29724,7 +29727,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-17",
+    "activo": false,
+    "actualizado": "2026-12-15",
     "categorias": [
       "carteras"
     ],
