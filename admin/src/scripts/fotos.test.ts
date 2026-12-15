@@ -206,3 +206,160 @@ test('el puente por defecto es el del proveedor, y se puede cambiar por el del v
   );
   assert.match(otro.pedidos[0], /^\/api\/migracion\/imagen /);
 });
+
+/**
+ * LOS HERMANOS SIN FOTO (§7.3). El bloque de colores ya no trae imagen, y el servidor parsea
+ * UNA ficha por invocación: lo que devuelve es la lista `hermanosPendientes` y es esta
+ * función, desde el navegador, la que pide la ficha de cada uno a `/api/scrape/hermano`.
+ */
+test('cada hermano pendiente se pide a /api/scrape/hermano y sus fotos se suben como las demás', async () => {
+  const { pedidos } = fingirFetch([
+    respuestaJson({ fotos: ['https://x/azul-1.jpg', 'https://x/azul-2.jpg'] }),
+    respuestaJson({ vinculada: true }),
+    respuestaJson({ vinculada: true }),
+    respuestaJson({ vinculada: true }),
+  ]);
+
+  const recuento = await traerFotos(
+    {
+      codigo: 'CG32230',
+      colores: [{ sku: 'CG32230-3', fotos: ['https://x/negro.jpg'] }],
+      hermanosPendientes: [{ sku: 'CG32230-9', url: 'https://x/producto/62600-cg32230' }],
+    },
+    sinCortesia,
+    ignorarProblemas
+  );
+
+  assert.match(pedidos[0], /^\/api\/scrape\/hermano /);
+  assert.match(pedidos[0], /"url":"https:\/\/x\/producto\/62600-cg32230"/);
+  assert.match(pedidos[0], /"codigo":"CG32230"/);
+  // Después, cada foto con el SKU de SU color: la del hermano va a CG32230-9.
+  assert.match(pedidos[1], /^\/api\/scrape\/imagen .*"sku":"CG32230-3"/);
+  assert.match(pedidos[2], /"sku":"CG32230-9".*azul-1/);
+  assert.match(pedidos[3], /"sku":"CG32230-9".*azul-2/);
+  assert.deepEqual(recuento, { pedidas: 3, vinculadas: 3 });
+});
+
+test('la cortesía se espera ANTES de cada ficha de hermano, además de una vez por foto', async () => {
+  fingirFetch([
+    respuestaJson({ fotos: ['https://x/a.jpg'] }),
+    respuestaJson({ fotos: ['https://x/b.jpg'] }),
+    respuestaJson({ vinculada: true }),
+    respuestaJson({ vinculada: true }),
+  ]);
+
+  const eventos: string[] = [];
+  await traerFotos(
+    {
+      codigo: 'CG1',
+      hermanosPendientes: [
+        { sku: 'CG1-A', url: 'https://x/producto/1-cg1' },
+        { sku: 'CG1-B', url: 'https://x/producto/2-cg1' },
+      ],
+    },
+    async () => {
+      eventos.push('espera');
+    },
+    ignorarProblemas
+  );
+
+  // 2 fichas + 2 fotos = 4 pedidos al proveedor, 4 esperas.
+  assert.equal(eventos.length, 4);
+});
+
+test('un hermano caído se anota y no tumba a los demás ni a la ficha', async () => {
+  fingirFetch([
+    respuestaJson({ error: 'HTTP 503 al pedir la ficha.' }),
+    respuestaJson({ fotos: ['https://x/rosado.jpg'] }),
+    respuestaJson({ vinculada: true }),
+  ]);
+
+  const problemas: string[] = [];
+  const recuento = await traerFotos(
+    {
+      codigo: 'CG1',
+      hermanosPendientes: [
+        { sku: 'CG1-9', url: 'https://x/producto/1-cg1' },
+        { sku: 'CG1-P', url: 'https://x/producto/2-cg1' },
+      ],
+    },
+    sinCortesia,
+    (que, motivo) => problemas.push(`${que}: ${motivo}`)
+  );
+
+  assert.deepEqual(recuento, { pedidas: 1, vinculadas: 1 });
+  assert.equal(problemas.length, 1);
+  // El SKU va en el aviso: es lo que dice qué color quedó sin foto.
+  assert.match(problemas[0], /CG1-9.*503/);
+});
+
+test('un hermano cuya ficha no trae fotos se anota como sin fotos', async () => {
+  fingirFetch([respuestaJson({ fotos: [] })]);
+
+  const problemas: string[] = [];
+  await traerFotos(
+    { codigo: 'CG1', hermanosPendientes: [{ sku: 'CG1-9', url: 'https://x/producto/1-cg1' }] },
+    sinCortesia,
+    (que, motivo) => problemas.push(`${que}: ${motivo}`)
+  );
+
+  assert.equal(problemas.length, 1);
+  assert.match(problemas[0], /CG1-9/);
+});
+
+test('una respuesta que no es JSON no tumba nada: se anota como un hermano caído', async () => {
+  // Es la sesión de Access vencida; `postJson` la convierte en `{ error }`.
+  fingirFetch([new Response('<html>login</html>', { status: 302 })]);
+
+  const problemas: string[] = [];
+  const recuento = await traerFotos(
+    { codigo: 'CG1', hermanosPendientes: [{ sku: 'CG1-9', url: 'https://x/producto/1-cg1' }] },
+    sinCortesia,
+    (que, motivo) => problemas.push(`${que}: ${motivo}`)
+  );
+
+  assert.deepEqual(recuento, { pedidas: 0, vinculadas: 0 });
+  assert.equal(problemas.length, 1);
+});
+
+test('si fetch lanza pidiendo un hermano, se anota y la ficha sigue', async () => {
+  globalThis.fetch = (async () => {
+    throw new Error('sin red');
+  }) as typeof fetch;
+
+  const problemas: string[] = [];
+  await traerFotos(
+    { codigo: 'CG1', hermanosPendientes: [{ sku: 'CG1-9', url: 'https://x/producto/1-cg1' }] },
+    sinCortesia,
+    (que, motivo) => problemas.push(`${que}: ${motivo}`)
+  );
+
+  assert.match(problemas[0], /sin red/);
+});
+
+test('sin código no se pide ningún hermano: el endpoint no sabría de qué modelo es', async () => {
+  const { pedidos } = fingirFetch([]);
+  const problemas: string[] = [];
+
+  await traerFotos(
+    { hermanosPendientes: [{ sku: 'CG1-9', url: 'https://x/producto/1-cg1' }] },
+    sinCortesia,
+    (que, motivo) => problemas.push(`${que}: ${motivo}`)
+  );
+
+  assert.deepEqual(pedidos, []);
+  assert.equal(problemas.length, 1);
+});
+
+test('con el puente del catálogo viejo no se piden hermanos: es otro origen', async () => {
+  const { pedidos } = fingirFetch([]);
+
+  await traerFotos(
+    { codigo: 'CG1', hermanosPendientes: [{ sku: 'CG1-9', url: 'https://x/producto/1-cg1' }] },
+    sinCortesia,
+    ignorarProblemas,
+    '/api/migracion/imagen'
+  );
+
+  assert.deepEqual(pedidos, []);
+});

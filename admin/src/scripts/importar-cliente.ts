@@ -31,6 +31,7 @@ import {
 // Compartidos con el recorrido de la migracion (`migracion-cliente.ts`). La verificacion
 // de hash de las fotos no puede vivir en dos lugares: ver `fotos.ts`.
 import { avisoDeColoresSinNombre } from '../lib/scrape/aviso-colores.ts';
+import type { HermanoPendiente } from '../lib/scrape/hermanos.ts';
 import { traerFotos } from './fotos.ts';
 import { postJson } from './pedidos.ts';
 
@@ -56,6 +57,8 @@ interface RespuestaFicha {
   coloresSinNombre?: number;
   /** Un item por color del modelo, con el SKU de su variante. */
   colores?: Array<{ sku: string; fotos: string[] }>;
+  /** Colores hermanos sin foto todavía: `traerFotos` pide la ficha de cada uno (§7.3). */
+  hermanosPendientes?: HermanoPendiente[];
   hermanos?: string[];
   error?: string;
 }

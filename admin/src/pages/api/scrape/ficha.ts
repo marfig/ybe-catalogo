@@ -6,6 +6,7 @@ import { cuerpoJson, json, soloPost } from '../../../lib/http.ts';
 import { anotarError, codigoYaVisto, contarFicha } from '../../../lib/scrape/corrida.ts';
 import { cuantasFotosDeColor, fotosPorColor } from '../../../lib/scrape/extractor.ts';
 import { extraerFicha } from '../../../lib/scrape/ficha.ts';
+import { hermanosPendientes } from '../../../lib/scrape/hermanos.ts';
 import { registrarFicha } from '../../../lib/scrape/registrar.ts';
 
 /**
@@ -14,16 +15,20 @@ import { registrarFicha } from '../../../lib/scrape/registrar.ts';
  * La unidad es el MODELO, no la página: el bloque de colores de una ficha ya revela
  * todos los hermanos, así que no hace falta recorrer el catálogo dos veces.
  *
- * **Una ficha por invocación, siempre.** §7.3 midió que el margen de CPU es ~5× y
- * prohíbe explícitamente parsear varias fichas en un mismo request.
+ * **UNA ficha parseada por invocación.** §7.3 midió que el margen de CPU es ~5× y
+ * prohíbe parsear varias fichas en un mismo request. Desde el rediseño del 2026-12-15 el
+ * bloque de colores no trae fotos de los hermanos: esta invocación NO las pide, devuelve
+ * en `hermanosPendientes` qué hermanos faltan y el navegador pide la ficha de cada uno,
+ * de a uno, a `/api/scrape/hermano` (`traerFotos` en `scripts/fotos.ts`).
  *
  * NO sube imágenes. Devuelve sus URLs para que el navegador las pida una por una a
  * `/api/scrape/imagen`: el Worker no puede derivar (no hay `sharp` en Workers) y el
  * hash va separado del parseo, que es el escalón 2 de la escalera de §7.3.
  *
- * Devuelve las fotos de TODOS los colores del modelo y no sólo del visitado. Es lo que
- * hace que la unidad sea de verdad el modelo: los hermanos nunca se visitan, así que si
- * sus fotos no salieran de acá no saldrían de ningún lado.
+ * Devuelve las fotos del color visitado (`colores`) y los hermanos que aún no tienen
+ * (`hermanosPendientes`), que es lo que hace que la unidad sea de verdad el modelo: los
+ * hermanos nunca se visitan, así que si sus fotos no salieran de acá no saldrían de ningún
+ * lado.
  */
 
 interface Peticion {
@@ -57,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
      * fotos, y abajo, como respuesta para que el navegador las suba.
      *
      * SE CUENTA SOBRE EL MISMO REPARTO QUE SE DEVUELVE, y no volviendo a mirar
-     * `ficha.fotos` y `hermano.foto` por separado. Contar dos veces lo mismo por dos
+     * `ficha.fotos` y `hermano.fotos` por separado. Contar dos veces lo mismo por dos
      * caminos distintos es la clase de duplicación que se desincroniza sin dar error:
      * el orden diría una cosa y las fotos que llegan serían otras.
      */
@@ -91,12 +96,15 @@ export const POST: APIRoute = async ({ request }) => {
     await contarFicha(ejecutar, scrapeId, { creado: registro.creado });
 
     /**
-     * Las fotos de TODOS los colores del modelo, cada una con su SKU.
+     * Las fotos del color visitado, cada una con su SKU, y los hermanos que faltan.
      *
-     * La galería es del color de esta ficha; la foto de cada hermano viene del bloque de
-     * colores de esta misma página, y está a resolución completa. Antes se devolvía sólo
-     * el color visitado, así que los hermanos entraban como variantes y se quedaban sin
-     * imagen — su ficha nunca se visita, la saltea el corte por código de §7.4.
+     * La galería es del color de esta ficha. Las de cada hermano salen de su propia ficha y
+     * las pide el navegador (`hermanosPendientes`): acá no se parsean, por §7.3. Si no se
+     * pidieran, los hermanos entrarían como variantes y se quedarían sin imagen — su ficha
+     * nunca se visita, la saltea el corte por código de §7.4.
+     *
+     * Por la misma razón `cantidadDeFotos` de un hermano es 0 al registrar: acá todavía no
+     * se conocen sus fotos.
      */
     return json({
       codigo: ficha.codigo,
@@ -106,6 +114,8 @@ export const POST: APIRoute = async ({ request }) => {
       avisoDeCambio: registro.avisoDeCambio,
       coloresSinNombre: registro.coloresSinNombre,
       colores: porColor,
+      // Los hermanos a los que el navegador tiene que pedirles la ficha para tener sus fotos.
+      hermanosPendientes: hermanosPendientes(ficha),
       // Para que el navegador las marque como visitadas y no las vuelva a pedir.
       hermanos: ficha.hermanos.map((h) => h.url),
     });

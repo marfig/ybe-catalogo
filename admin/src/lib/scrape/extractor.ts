@@ -13,7 +13,6 @@
  * un `if` adentro). Los tests empujan los eventos a mano.
  */
 import {
-  ALT_GALERIA,
   codigoDesdeUrl,
   colorDesdeTitulo,
   esFichaDelMismoModelo,
@@ -29,20 +28,20 @@ export interface Hermano {
   /** El color tal cual lo escribe el proveedor, con prefijo: `(T) MARRON CLARO`. */
   colorOrigen: string | null;
   /**
-   * Su foto, la del bloque de colores. `null` si ese `<a>` no llevaba imagen.
+   * Sus fotos. Llegan VACÍAS del extractor y las completa `traerFotosDeHermanos`.
    *
-   * NO ES UNA MINIATURA DE BAJA RESOLUCIÓN, y esto se midió el 2026-08-07 sobre
-   * `/producto/71163-cg85700`: es el MISMO archivo de 600×600 que sirve la ficha propia
-   * del hermano — mismo hash de 80 hex, mismo peso al byte. Por eso alcanza con visitar
-   * una sola ficha por modelo y todos los colores igual se quedan con su foto.
+   * EL BLOQUE DE COLORES YA NO TRAE IMAGEN. Hasta el rediseño del 2026-12-15 cada color
+   * hermano era un `<a>` con su miniatura, que era el mismo archivo de 600×600 que sirve su
+   * ficha, y alcanzaba con visitar UNA ficha por modelo. Ahora cada hermano es un punto de
+   * color con su nombre y nada más: las fotos hay que pedirlas a SU ficha.
    */
-  foto: string | null;
+  fotos: string[];
 }
 
 export interface FichaExtraida {
   codigo: string;
   url: string;
-  /** El color de ESTA ficha. Sale del título; ver `colorDesdeTitulo`. */
+  /** El color de ESTA ficha. Sale del encabezado de color; ver `verColorActual`. */
   colorOrigen: string | null;
   /** Fotos del producto, en orden de aparición y sin repetir. */
   fotos: string[];
@@ -99,7 +98,12 @@ function normalizarMedidas(bruto: string): string | null {
     .replace(/(\d)\s*(cm|mm|m)\b/gi, '$1 $2');
 }
 
-/** Atributos de un `<img>`, tal como los devuelve `getAttribute`. */
+/**
+ * Atributos de un `<img>`, tal como los devuelve `getAttribute`.
+ *
+ * `alt` y `title` ya no deciden nada (ver `verImagen`); quedan opcionales para que quien
+ * arma el evento pueda seguir pasándolos.
+ */
 export interface AtributosImagen {
   src: string | null;
   alt?: string | null;
@@ -116,16 +120,16 @@ export class AcumuladorFicha {
   readonly #fotos = new Set<string>();
 
   #colorOrigen: string | null = null;
+  /** El color del encabezado `Color: …`. Manda sobre el del título cuando existe. */
+  #colorEncabezado: string | null = null;
   /** Bandera de contexto. Los `<a>` no anidan, así que una referencia alcanza. */
   #hermanoActual: Hermano | null = null;
   /**
    * Estamos dentro de un `<a>` a la ficha de OTRO producto.
    *
-   * Es una segunda barrera, no la principal: la regla que separa los recomendados es
-   * el `alt` (§7.2), porque la hipótesis estructural se midió falsa. Pero una imagen
-   * que esté a la vez dentro del enlace a otro producto y con nuestro `alt` de
-   * galería no es nuestra bajo ninguna lectura, y dejarla pasar le colgaría al
-   * producto la foto de otro.
+   * Los recomendados se separan por la ruta (usan miniaturas) y por este corte: una imagen
+   * dentro del enlace a otro producto no es nuestra bajo ninguna lectura, y dejarla pasar le
+   * colgaría al producto la foto de otro.
    */
   #enlaceAjeno = false;
   /** Texto acumulado del `<a>` hermano en curso. */
@@ -153,6 +157,24 @@ export class AcumuladorFicha {
   /** Texto de `<title>`. Trae lo mismo que `og:title`; sirve de respaldo. */
   verTitulo(texto: string): void {
     this.#tomarTitulo(texto);
+  }
+
+  /**
+   * El color de ESTA ficha, tal cual lo muestra el encabezado `Color: (3) Negro`
+   * (`<span class="color-heading-name">`).
+   *
+   * Reemplaza al título como fuente. Desde el rediseño del 2026-12-15 el título es
+   * `Cartera CG32230 - Negro | Chenson`, sin el prefijo `(3)` del que sale el SKU, y el valor
+   * completo sólo está en el encabezado y en el `title` del swatch actual. El título queda
+   * como respaldo para el formato anterior.
+   *
+   * La primera aparición gana: el encabezado es único, y si el proveedor lo repitiera no hay
+   * forma de saber cuál miente.
+   */
+  verColorActual(texto: string): void {
+    if (this.#colorEncabezado) return;
+    const limpio = (texto ?? '').replace(/\s+/g, ' ').trim();
+    if (limpio) this.#colorEncabezado = limpio;
   }
 
   #tomarTitulo(texto: string): void {
@@ -185,7 +207,7 @@ export class AcumuladorFicha {
 
     let hermano = this.#hermanos.get(absoluta);
     if (!hermano) {
-      hermano = { url: absoluta, colorOrigen: null, foto: null };
+      hermano = { url: absoluta, colorOrigen: null, fotos: [] };
       this.#hermanos.set(absoluta, hermano);
     }
     this.#hermanoActual = hermano;
@@ -199,9 +221,8 @@ export class AcumuladorFicha {
     this.#enlaceAjeno = false;
     this.#textoEnlace = '';
 
-    // El proveedor emite DOS `<a>` por hermano: uno con la miniatura y otro con el
-    // nombre como texto. Se aprovechan los dos, con el `title` de la miniatura como
-    // fuente primaria porque es la que la spec verificó.
+    // Desde el rediseño del 2026-12-15 el proveedor emite UN `<a class="color-swatch">` por
+    // hermano, con el nombre en un `<span class="sr-only">`: el color es el texto del enlace.
     if (hermano && !hermano.colorOrigen && texto) hermano.colorOrigen = texto;
   }
 
@@ -241,7 +262,7 @@ export class AcumuladorFicha {
     if (!this.#esperandoMedidas) return;
     this.#esperandoMedidas = false;
 
-    // La primera gana, igual que el título y la foto del hermano: si apareciera una
+    // La primera gana, igual que el título: si apareciera una
     // segunda tabla de medidas, pisar la primera daría un dato equivocado en vez de
     // un error, y eso llega hasta el cliente.
     if (this.#medidas) return;
@@ -250,38 +271,26 @@ export class AcumuladorFicha {
     if (valor) this.#medidas = `${ETIQUETA_MEDIDAS}: ${valor}`;
   }
 
-  /** `<img src>`. Decide si es foto del producto, miniatura de color, o ruido. */
-  verImagen({ src, alt, title }: AtributosImagen): void {
-    // Las DOS rutas de la galería: la principal y las adicionales. Ver `RUTAS_IMAGENES`.
+  /** `<img src>`. Decide si es foto del producto o ruido. */
+  verImagen({ src }: AtributosImagen): void {
+    // Sólo la foto a tamaño completo: las miniaturas de `/thumbs/` no pasan `esRutaDeImagen`.
     if (!src || !esRutaDeImagen(src)) return;
     const absoluta = normalizarUrl(src);
     if (!absoluta) return;
 
     /**
-     * Dentro de un `<a>` hermano: la imagen es DEL HERMANO, no de esta variante.
+     * Dentro de un `<a>` hermano o del enlace a otro producto no hay nada nuestro.
      *
-     * Se queda con él y no entra a `#fotos`. Colgársela a esta variante le pondría la
-     * foto del color equivocado, y eso llega hasta el cliente que pide por WhatsApp.
+     * Colgársela a esta variante le pondría la foto del color equivocado —o la de otro
+     * producto—, y eso llega hasta el cliente que pide por WhatsApp. Hoy el bloque de colores
+     * no lleva imágenes y el carrusel de «Productos Similares» usa miniaturas, así que la
+     * ruta ya los deja afuera; este corte es la barrera que sobrevive si eso cambia.
      *
-     * La primera gana, igual que con el título: si un segundo `<a>` del bloque trajera
-     * un icono de la ruta de imágenes, pisaría la foto de verdad y el síntoma sería una
-     * foto equivocada, no un error.
+     * YA NO HAY REGLA POR `alt`. La galería se distinguía por `alt="product-thumb"`, que
+     * desapareció en el rediseño: ahora las fotos del producto traen `alt=""` o el nombre del
+     * producto. Lo que las separa es la ruta completa y el contexto, no una etiqueta.
      */
-    if (this.#hermanoActual) {
-      const nombre = (title ?? '').trim();
-      if (nombre) this.#hermanoActual.colorOrigen = nombre;
-      if (!this.#hermanoActual.foto) this.#hermanoActual.foto = absoluta;
-      return;
-    }
-
-    // Dentro del enlace a otro producto no hay nada nuestro, tenga el `alt` que tenga.
-    if (this.#enlaceAjeno) return;
-
-    // Fuera de un hermano, sólo `alt="product-thumb"` es foto del producto. Se probó
-    // la hipótesis estructural («un recomendado cuelga de un `<a>` a otro producto»)
-    // y se midió FALSA: los recomendados no están dentro de un enlace. Por eso ESTA
-    // es la regla principal y la de arriba sólo un refuerzo.
-    if ((alt ?? '').trim() !== ALT_GALERIA) return;
+    if (this.#hermanoActual || this.#enlaceAjeno) return;
 
     this.#fotos.add(absoluta);
   }
@@ -290,7 +299,7 @@ export class AcumuladorFicha {
     return {
       codigo: this.codigo,
       url: this.url,
-      colorOrigen: this.#colorOrigen,
+      colorOrigen: this.#colorEncabezado ?? this.#colorOrigen,
       // El orden de inserción se conserva y es el del documento: dos corridas sobre
       // el mismo HTML dan el mismo array, que es lo que hace verificable §7.5.
       fotos: [...this.#fotos],
@@ -314,10 +323,9 @@ export interface FotosDeColor {
  * quedaban vacíos, porque su ficha nunca se visita: la saltea el corte por código de la
  * cortesía (§7.4). En pantalla se veían todos los colores y sólo uno con imagen.
  *
- * Y no hacía falta ir a buscarlas: la foto del hermano ya viene en esta misma página, en
- * el bloque de colores, y es el mismo archivo de 600×600 que sirve su propia ficha
- * (medido el 2026-08-07 sobre `/producto/71163-cg85700`). Un modelo de tres colores
- * sigue costando UNA ficha.
+ * Las fotos de cada hermano salen de SU ficha: `traerFotosDeHermanos` las deja en
+ * `hermano.fotos` antes de llamar a esta función. Si esa ficha no se pudo bajar, el hermano
+ * queda sin entrada acá y la variante sin foto, que es lo mismo que pasaba antes.
  *
  * El SKU sale de `skuDeOrigen`, la misma función con la que `registrarFicha` crea la
  * variante. Si fueran dos caminos distintos, la foto se vincularía a un SKU que no
@@ -341,7 +349,7 @@ export function fotosPorColor(ficha: FichaExtraida): FotosDeColor[] {
 
   agregar(ficha.colorOrigen, ficha.fotos);
   for (const hermano of ficha.hermanos) {
-    agregar(hermano.colorOrigen, hermano.foto ? [hermano.foto] : []);
+    agregar(hermano.colorOrigen, hermano.fotos);
   }
 
   return salida;
@@ -352,7 +360,7 @@ export function fotosPorColor(ficha: FichaExtraida): FotosDeColor[] {
  *
  * POR QUÉ RECIBE EL REPARTO YA HECHO Y NO LA FICHA SOLA. Esta cuenta es la que decide con
  * qué color NACE un producto, y el número tiene que ser el de las fotos que de verdad se
- * van a subir. Volver a mirar `ficha.fotos` y `hermano.foto` por separado sería contar dos
+ * van a subir. Volver a mirar `ficha.fotos` y `hermano.fotos` por separado sería contar dos
  * veces lo mismo por dos caminos distintos: el día que uno de los dos cambie —como cambió
  * `verImagen` cuando aparecieron las fotos de la segunda ruta— el orden diría una cosa y
  * las fotos que llegan serían otras, sin ningún error de por medio.

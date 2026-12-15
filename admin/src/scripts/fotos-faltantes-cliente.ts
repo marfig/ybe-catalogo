@@ -75,9 +75,15 @@ function pantalla(): Pantalla | null {
   return Object.values(partes).every(Boolean) ? (partes as Pantalla) : null;
 }
 
-/** Cuántas fotos ofrece la ficha, sumando todos los colores. */
+/**
+ * Cuántas fotos ofrece la ficha, sumando todos los colores.
+ *
+ * Un hermano pendiente cuenta como una: todavía no se sabe cuántas trae (su ficha se pide
+ * en `traerFotos`), pero con uno alcanza para no darlo por «sin ninguna».
+ */
 function fotosOfrecidas(ficha: RespuestaFicha): number {
-  return (ficha.colores ?? []).reduce((total, color) => total + color.fotos.length, 0);
+  const propias = (ficha.colores ?? []).reduce((total, color) => total + color.fotos.length, 0);
+  return propias + (ficha.hermanosPendientes ?? []).length;
 }
 
 export function prepararFotosFaltantes(): void {

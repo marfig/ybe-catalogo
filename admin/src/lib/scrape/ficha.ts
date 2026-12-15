@@ -58,6 +58,7 @@ export async function extraerFicha(
   if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status} al pedir la ficha.`);
 
   let titulo = '';
+  let colorActual = '';
 
   const reescritor = new HTMLRewriter()
     .on('meta[property]', {
@@ -69,6 +70,16 @@ export async function extraerFicha(
       // Respaldo de `og:title`. Llega en trozos, así que se junta y se entrega al final.
       text(t) {
         titulo += t.text;
+      },
+    })
+    /**
+     * El color de ESTA ficha: `Color: <span class="color-heading-name">(3) Negro</span>`.
+     * Llega en trozos, así que se junta y se entrega al final, igual que el título. Es la
+     * única fuente del valor completo con su prefijo `(3)`, del que sale el SKU.
+     */
+    .on('.color-heading-name', {
+      text(t) {
+        colorActual += t.text;
       },
     })
     .on('a[href]', {
@@ -117,6 +128,7 @@ export async function extraerFicha(
   // Los handlers no corren hasta que se consume el cuerpo transformado.
   await reescritor.transform(respuesta).arrayBuffer();
 
+  acumulador.verColorActual(colorActual);
   acumulador.verTitulo(titulo);
   return acumulador.resultado();
 }

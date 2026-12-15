@@ -24,6 +24,7 @@
  */
 import { normalizarLista } from '../lib/reposicion.ts';
 import { esperaMs } from '../lib/scrape/marcha.ts';
+import type { HermanoPendiente } from '../lib/scrape/hermanos.ts';
 import { traerFotos } from './fotos.ts';
 
 type Desenlace =
@@ -50,6 +51,8 @@ interface RespuestaCodigo {
   error?: string;
   /** Un item por color del modelo, con el SKU de su variante. Ver `traerFotos()`. */
   colores?: Array<{ sku: string; fotos: string[] }>;
+  /** Colores hermanos sin foto todavía: `traerFotos()` pide la ficha de cada uno (§7.3). */
+  hermanosPendientes?: HermanoPendiente[];
 }
 
 interface ProductoDeCorrida {
@@ -287,9 +290,13 @@ async function correr(p: Pantalla, tokens: string[]): Promise<void> {
          * comparte `cortesia` con el código de arriba — es la misma cortesía, no una
          * aparte.
          */
-        if (r.colores && r.colores.length > 0) {
+        if ((r.colores && r.colores.length > 0) || (r.hermanosPendientes ?? []).length > 0) {
           await traerFotos(
-            { codigo: r.codigo ?? codigo, colores: r.colores },
+            {
+              codigo: r.codigo ?? codigo,
+              colores: r.colores,
+              hermanosPendientes: r.hermanosPendientes,
+            },
             cortesia,
             (que, motivo) => anotarProblemaDeFoto(p.resultados, que, motivo)
           );

@@ -7,6 +7,7 @@
  * bajo una clave que el Worker nunca vio, el dedupe se rompe y R2 junta duplicados en
  * silencio y para siempre. Una regla asi no puede vivir en dos lugares.
  */
+import type { HermanoPendiente } from '../lib/scrape/hermanos.ts';
 import { postJson } from './pedidos.ts';
 import { subirFotoDelOrigen } from './recorte.ts';
 
@@ -31,6 +32,11 @@ export interface FichaConFotos {
   codigo?: string;
   /** Un item por color del modelo, con el SKU de su variante. */
   colores?: Array<{ sku: string; fotos: string[] }>;
+  /**
+   * Los colores hermanos cuya foto sólo está en SU ficha (rediseño del 2026-12-15). El
+   * servidor parsea UNA ficha por invocación (§7.3), así que acá se piden de a uno.
+   */
+  hermanosPendientes?: HermanoPendiente[];
 }
 
 /**
@@ -66,8 +72,16 @@ export async function traerFotos(
    * TODOS los colores del modelo, no sólo el de la ficha visitada. Las fichas de los
    * hermanos nunca se piden —las saltea el corte por código de §7.4— así que si sus
    * fotos no se suben en esta pasada, esas variantes se quedan sin imagen para siempre.
+   *
+   * Las de los hermanos se piden primero, a su ficha: ver `fotosDeHermanos`. Sólo con el
+   * puente del proveedor; el del catálogo viejo no tiene hermanos que pedir.
    */
-  for (const { sku, fotos } of ficha.colores ?? []) {
+  const colores = [...(ficha.colores ?? [])];
+  if (puente === PUENTE_DEL_PROVEEDOR) {
+    colores.push(...(await fotosDeHermanos(ficha, cortesia, anotarProblema)));
+  }
+
+  for (const { sku, fotos } of colores) {
     for (const url of fotos) {
       recuento.pedidas += 1;
       const vinculada = await unaFoto({
@@ -83,6 +97,55 @@ export async function traerFotos(
   }
 
   return recuento;
+}
+
+/**
+ * Las fotos de los colores hermanos, pidiendo la ficha de cada uno a `/api/scrape/hermano`.
+ *
+ * DE A UNO, CON LA CORTESÍA DE §7.4 ANTES DE CADA PEDIDO. El servidor parsea una sola ficha
+ * por invocación (§7.3): el bucle que antes corría en el Worker corre acá, y el reloj es el
+ * mismo que paga cada foto.
+ *
+ * UN HERMANO CAÍDO NO TUMBA LA FICHA NI A LOS DEMÁS. El producto y sus variantes ya están
+ * registrados; ese color queda sin foto, que es lo que pasa cuando el proveedor no sirve una
+ * imagen, y se anota con su SKU para que se vea cuál fue. Nunca lanza.
+ */
+async function fotosDeHermanos(
+  ficha: FichaConFotos,
+  cortesia: () => Promise<void>,
+  anotarProblema: (que: string, motivo: string) => void
+): Promise<Array<{ sku: string; fotos: string[] }>> {
+  const salida: Array<{ sku: string; fotos: string[] }> = [];
+
+  for (const { sku, url } of ficha.hermanosPendientes ?? []) {
+    const quien = `Fotos de ${ficha.codigo ?? sku} (${sku})`;
+
+    // Sin el código el servidor no puede comprobar que la URL sea del mismo modelo.
+    if (!ficha.codigo) {
+      anotarProblema(quien, 'Falta el código del modelo para pedir la ficha de este color.');
+      continue;
+    }
+
+    try {
+      await cortesia();
+      const respuesta = await postJson<{ fotos?: string[]; error?: string }>(
+        '/api/scrape/hermano',
+        { url, codigo: ficha.codigo }
+      );
+
+      if (respuesta.error) {
+        anotarProblema(quien, respuesta.error);
+      } else if (!respuesta.fotos || respuesta.fotos.length === 0) {
+        anotarProblema(quien, 'La ficha de este color no trae fotos.');
+      } else {
+        salida.push({ sku, fotos: respuesta.fotos });
+      }
+    } catch (error) {
+      anotarProblema(quien, error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  return salida;
 }
 
 /**

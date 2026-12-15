@@ -15,37 +15,36 @@ import { slugificar } from '../slug.ts';
 export const ORIGEN = 'https://www.chenson.com.py';
 
 /**
- * Las rutas donde el proveedor sirve las fotos de la galería. **SON DOS.**
+ * La ruta donde el proveedor sirve las fotos de la galería.
  *
- * HALLAZGO DEL 2026-09-09, y costó fotos. Una ficha sirve la foto PRINCIPAL en
- * `/Prelude-images/product/` y las ADICIONALES en `/Prelude-images/productimage/`.
- * Medido sobre `/producto/66217-8735032`: 1 en la primera ruta y 5 en la segunda.
+ * REDISEÑO DEL SITIO, medido el 2026-12-15. Las fotos pasaron de `/Prelude-images/product/`
+ * (y `/Prelude-images/productimage/` para las adicionales) a `/images/product/<hash>.jpg`,
+ * a tamaño completo (600 px). La ruta vieja ya no se sirve y NO se mantiene como respaldo:
+ * un respaldo para un markup que no vuelve sólo ocultaría el día que la ruta nueva se rompa.
  *
- * Acá había una sola ruta y el filtro era un `includes` de ella. `productimage/` NO la
- * contiene —después de `product` viene `image`, no la barra— así que las adicionales se
- * descartaban en silencio: sin error, sin aviso, sin nada que mirar. El síntoma llegaba
- * hasta el cliente, con un color que en el proveedor tiene seis fotos entrando al
- * catálogo con una.
+ * LAS MINIATURAS CUELGAN DE LA MISMA RUTA: `/images/product/thumbs/th_400_<hash>.jpg`, de
+ * 400 px, y son las que usa el carrusel de «Productos Similares». Un `includes` de la ruta
+ * las dejaría pasar, por eso `esRutaDeImagen` las rechaza aparte.
  *
- * NO SON MINIATURAS. Se bajó una de cada ruta y las dos son JPEG de 600×600: el mismo
- * contrato de origen de `SPEC.md` §5.2, que es lo que hace que las adicionales se puedan
- * tratar exactamente igual que la principal.
- *
- * LA BARRA FINAL SE CONSERVA en las dos, y no es un detalle: es lo que exige un archivo
- * bajo la ruta en vez de un prefijo suelto. Y ampliar esto NO amplía qué imágenes son
- * nuestras: eso lo siguen decidiendo el `alt` de `ALT_GALERIA` y el corte por enlace
- * ajeno, que son reglas de contenido y no de ruta.
+ * Esto decide sólo la RUTA. Qué imágenes son del producto lo siguen decidiendo las reglas
+ * de contenido del extractor: no cuentan las de un enlace a otro producto ni las de un
+ * color hermano.
  */
-export const RUTAS_IMAGENES = ['/Prelude-images/product/', '/Prelude-images/productimage/'];
+export const RUTAS_IMAGENES = ['/images/product/'];
+
+/** Segmento de las miniaturas, que no son foto del producto. */
+const RUTA_MINIATURAS = '/images/product/thumbs/';
 
 /**
- * ¿Este `src` apunta a una imagen del catálogo del proveedor?
+ * ¿Este `src` apunta a una foto a tamaño completo del catálogo del proveedor?
  *
  * Mira sólo la RUTA. El host lo verifica `esDelOrigen` y la pertenencia al producto la
- * decide el `alt`: son tres preguntas distintas y conviene que se lean por separado.
+ * deciden el extractor y el corte por enlace ajeno: son preguntas distintas y conviene que
+ * se lean por separado.
  */
 export function esRutaDeImagen(src: string): boolean {
   const limpio = src ?? '';
+  if (limpio.includes(RUTA_MINIATURAS)) return false;
   return RUTAS_IMAGENES.some((ruta) => limpio.includes(ruta));
 }
 
@@ -115,19 +114,6 @@ export function totalDeclarado(texto: string): number | null {
   const n = Number(m[1].replace(/[.,]/g, ''));
   return Number.isInteger(n) && n > 0 ? n : null;
 }
-
-/**
- * El `alt` con que el sitio etiqueta sus fotos de galería.
- *
- * HALLAZGO DEL SPIKE, y el más importante del análisis: la ficha lista imágenes que
- * NO son del producto — un carrusel de recomendados que **rota en cada request**.
- * Barrerlas rompe la idempotencia sin producir ningún error.
- *
- * Se probó la hipótesis «un recomendado siempre cuelga de un `<a>` a otro producto» y
- * SE MIDIÓ FALSA. Lo que sí los distingue es este `alt`, que es semántico y no depende
- * de contenedores ni de posiciones.
- */
-export const ALT_GALERIA = 'product-thumb';
 
 /** Ficha de producto: `/producto/{idColor}-{codigo}`. */
 const RE_FICHA = /\/producto\/(\d+)-([a-z0-9]+)\/?$/i;

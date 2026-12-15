@@ -33,6 +33,7 @@ import {
   type FotosDeColor,
 } from './scrape/extractor.ts';
 import { extraerFicha } from './scrape/ficha.ts';
+import { hermanosPendientes, type HermanoPendiente } from './scrape/hermanos.ts';
 import { PASO_MS } from './scrape/marcha.ts';
 import { consultarPresencia, type ResultadoPresencia } from './scrape/presencia.ts';
 import { registrarFicha, type FichaParaRegistrar } from './scrape/registrar.ts';
@@ -234,6 +235,13 @@ export interface ResultadoReposicion {
    * que sacar fotos.
    */
   colores?: FotosDeColor[];
+  /**
+   * Los colores hermanos que todavía no tienen foto: el bloque de colores ya no las trae y
+   * viven en SU ficha. Acá NO se piden —§7.3, una ficha parseada por invocación—: la pestaña
+   * las pide de a una a `/api/scrape/hermano` dentro de `traerFotos()`. Mismo contrato y
+   * mismos desenlaces que `colores`.
+   */
+  hermanosPendientes?: HermanoPendiente[];
 }
 
 /**
@@ -356,6 +364,7 @@ export async function resolverCodigo(
       // porque es puro y barato: recalcularlo mantiene a `fichaParaRegistro` con una
       // sola responsabilidad —traducir la ficha— en vez de devolver dos cosas a la vez.
       const colores = fotosPorColor(ficha);
+      const pendientes = hermanosPendientes(ficha);
 
       if (clasificacion.accion === 'restaurar') {
         return {
@@ -364,6 +373,7 @@ export async function resolverCodigo(
           motivo: 'Restaurado desde la papelera, por aprobar: revisá el precio antes de que se vuelva a ver.',
           productoId: registro.productoId,
           colores,
+          hermanosPendientes: pendientes,
         };
       }
       if (clasificacion.accion === 'alta') {
@@ -373,6 +383,7 @@ export async function resolverCodigo(
           motivo: 'Nuevo en el catálogo. Por aprobar: le falta nombre, categoría y precio.',
           productoId: registro.productoId,
           colores,
+          hermanosPendientes: pendientes,
         };
       }
       return {
@@ -381,6 +392,7 @@ export async function resolverCodigo(
         motivo: 'Ya estaba en el catálogo: se actualizó con lo que trae el proveedor.',
         productoId: registro.productoId,
         colores,
+        hermanosPendientes: pendientes,
       };
     }
   }

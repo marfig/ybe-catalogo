@@ -1,259 +1,200 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { AcumuladorFicha, cuantasFotosDeColor, fotosPorColor } from './extractor.ts';
+import {
+  AcumuladorFicha,
+  cuantasFotosDeColor,
+  fotosPorColor,
+  type FichaExtraida,
+} from './extractor.ts';
 import { skuDeOrigen } from './origen.ts';
 
 /**
- * Los casos salen de HTML REAL, bajado y medido el 2026-08-06 sobre
- * `/producto/71163-cg85700` y `/producto/71803-cg86003`. No son fixtures inventados:
- * cada secuencia de eventos reproduce el orden en que `HTMLRewriter` los emitiría
- * sobre esas páginas.
+ * Los casos reproducen el HTML REAL del sitio rediseñado, bajado y medido el 2026-12-15 sobre
+ * `/producto/62596-cg32230`: cada secuencia de eventos respeta el orden en que `HTMLRewriter`
+ * los emitiría sobre esa página. No son fixtures inventados.
+ *
+ * El markup anterior (`/Prelude-images/`, `alt="product-thumb"`, miniaturas dentro del
+ * bloque de colores) ya no existe y no se prueba: el rediseño lo reemplazó entero.
  */
 
 const HOST = 'https://www.chenson.com.py';
-/** Los `src` del origen traen el puerto explícito. Se replica tal cual. */
-const IMG = (hash: string) => `${HOST}:443/Prelude-images/product/${hash}.jpg`;
+/** Los `src` del origen pueden traer el puerto explícito. Se replica tal cual. */
+const IMG = (hash: string) => `${HOST}:443/images/product/${hash}.jpg`;
+/** La miniatura de 400 px del carrusel de «Productos Similares». */
+const THUMB = (hash: string) => `${HOST}/images/product/thumbs/th_400_${hash}.jpg`;
+
+// --- CG32230: 7 colores, 1 foto. El caso completo. ---
 
 /**
- * Las fotos ADICIONALES de la galería, que cuelgan de OTRA ruta.
+ * Reproduce el orden real de eventos de `/producto/62596-cg32230`.
  *
- * Medido el 2026-09-09: una ficha sirve la principal en `/Prelude-images/product/` y las
- * demás en `/Prelude-images/productimage/`. Las dos son JPEG de 600×600 — no son
- * miniaturas de baja resolución, se bajaron las dos y se compararon.
+ * El color propio sale del encabezado `Color: <span class="color-heading-name">`; la galería
+ * repite la foto en la columna de miniaturas (`ul.product-thumbs`) y en el slider
+ * (`img.magniflier`); el bloque de colores trae UN `<a class="color-swatch">` por color, sin
+ * imagen, y el carrusel de «Productos Similares» cuelga de `<a class="thumb-link">`.
  */
-const IMG_EXTRA = (hash: string) => `${HOST}:443/Prelude-images/productimage/${hash}.jpg`;
+function cg32230(): AcumuladorFicha {
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
 
-// --- CG85700: 3 colores, 1 foto. El caso completo. ---
+  a.verMeta('og:title', 'Cartera CG32230 - Negro | Chenson');
+  a.verTitulo('Cartera CG32230 - Negro | Chenson');
 
-/** Reproduce el orden real de eventos de `/producto/71163-cg85700`. */
-function cg85700(): AcumuladorFicha {
-  const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
+  // Galería: la MISMA foto dos veces, en las miniaturas y en el slider.
+  a.verImagen({ src: IMG('aaa1'), alt: '' });
+  a.verImagen({ src: IMG('aaa1'), alt: 'Cartera CG32230, Negro' });
 
-  a.verMeta('og:title', 'Producto: CG85700 (3) NEGRO');
+  a.verColorActual('(3) Negro');
 
-  // Galeria: la MISMA foto dos veces, normal y con class="magniflier".
-  a.verImagen({ src: IMG('aaa1'), alt: 'product-thumb' });
-  a.verImagen({ src: IMG('aaa1'), alt: 'product-thumb' });
-
-  // Hermano 1: dos <a> al mismo href, uno con la miniatura y otro con el texto.
-  a.abrirEnlace('/producto/71301-cg85700');
-  a.verImagen({ src: IMG('bbb2'), title: '(T) MARRON CLARO' });
-  a.cerrarEnlace();
-  a.abrirEnlace('/producto/71301-cg85700');
-  a.verTexto('(T) MARRON CLARO');
+  // El color de esta ficha: se enlaza a sí misma (`is-current`) y no cuenta como hermano.
+  a.abrirEnlace('/producto/62596-cg32230');
+  a.verTexto('(3) Negro');
   a.cerrarEnlace();
 
-  // Hermano 2.
-  a.abrirEnlace('/producto/71350-cg85700');
-  a.verImagen({ src: IMG('ccc3'), title: '(B) MARRON' });
+  // Hermanos: un `<a>` por color, con el nombre como texto y sin <img>.
+  a.abrirEnlace('/producto/62600-cg32230');
+  a.verTexto('\n  ');
+  a.verTexto('(9) Azul');
   a.cerrarEnlace();
-  a.abrirEnlace('/producto/71350-cg85700');
-  a.verTexto('(B) MARRON');
+  a.abrirEnlace('/producto/64153-cg32230');
+  a.verTexto('(P) Rosado');
+  a.cerrarEnlace();
+
+  // Recomendados: enlace a OTRO producto con su miniatura.
+  a.abrirEnlace('/producto/71552-cg85550');
+  a.verImagen({ src: THUMB('rec1'), alt: 'Cartera cruzada CG85550' });
   a.cerrarEnlace();
 
   return a;
 }
 
-test('el color de la ficha abierta sale del og:title', () => {
-  // Es el unico lugar donde esta. Sin esto, de un modelo de 3 colores entrarian 2 y
-  // el que falta seria SIEMPRE el que estabas mirando, sin ningun error.
-  assert.equal(cg85700().resultado().colorOrigen, '(3) NEGRO');
+test('el color de la ficha abierta sale del encabezado de color', () => {
+  // El título ya no lo trae con prefijo (`Cartera CG32230 - Negro | Chenson`): el valor
+  // completo, `(3) Negro`, está en `color-heading-name`. Sin el prefijo no hay SKU.
+  assert.equal(cg32230().resultado().colorOrigen, '(3) Negro');
 });
 
-test('los dos colores hermanos entran una sola vez cada uno, con su foto', () => {
+test('el encabezado de color manda sobre el título', () => {
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.verMeta('og:title', 'Producto: CG32230 (9) AZUL');
+  a.verColorActual('(3) Negro');
+  assert.equal(a.resultado().colorOrigen, '(3) Negro');
+});
+
+test('sin encabezado de color, el título con el formato anterior sigue sirviendo', () => {
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.verMeta('og:title', 'Producto: CG32230 (3) NEGRO');
+  assert.equal(a.resultado().colorOrigen, '(3) NEGRO');
+});
+
+test('un encabezado de color vacío no pisa nada', () => {
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.verMeta('og:title', 'Producto: CG32230 (3) NEGRO');
+  a.verColorActual('  \n ');
+  assert.equal(a.resultado().colorOrigen, '(3) NEGRO');
+});
+
+test('los colores hermanos entran una sola vez cada uno, sin fotos todavía', () => {
   /**
-   * LA FOTO DEL HERMANO ESTÁ ACÁ Y NO HAY QUE IR A BUSCARLA. Medido el 2026-08-07
-   * sobre `/producto/71163-cg85700`: la imagen del bloque de colores es el MISMO
-   * archivo de 600×600 que sirve la ficha propia del hermano — mismo hash, mismo peso.
-   *
-   * Sin esto, los colores hermanos entran como variantes y se quedan SIN FOTO, porque
-   * su ficha nunca se visita (la saltea el corte por código de la cortesía §7.4).
+   * EL BLOQUE DE COLORES YA NO TRAE IMAGEN. Medido el 2026-12-15: cada hermano es un
+   * `<a class="color-swatch">` con un punto de color y el nombre, sin `<img>`. Su foto sale
+   * de su propia ficha (`traerFotosDeHermanos`), así que acá llega con la lista vacía.
    */
-  const { hermanos } = cg85700().resultado();
-  assert.deepEqual(hermanos, [
-    {
-      url: `${HOST}/producto/71301-cg85700`,
-      colorOrigen: '(T) MARRON CLARO',
-      foto: `${HOST}/Prelude-images/product/bbb2.jpg`,
-    },
-    {
-      url: `${HOST}/producto/71350-cg85700`,
-      colorOrigen: '(B) MARRON',
-      foto: `${HOST}/Prelude-images/product/ccc3.jpg`,
-    },
+  assert.deepEqual(cg32230().resultado().hermanos, [
+    { url: `${HOST}/producto/62600-cg32230`, colorOrigen: '(9) Azul', fotos: [] },
+    { url: `${HOST}/producto/64153-cg32230`, colorOrigen: '(P) Rosado', fotos: [] },
   ]);
 });
 
-test('la foto del hermano no se cuela entre las fotos de esta ficha', () => {
-  // Es la otra mitad de la regla: la foto del hermano es DEL HERMANO. Colgarla acá le
-  // pondria a esta variante la foto del color equivocado.
-  const r = cg85700().resultado();
-  assert.deepEqual(r.fotos, [`${HOST}/Prelude-images/product/aaa1.jpg`]);
-  assert.ok(r.hermanos.every((h) => !r.fotos.includes(h.foto!)));
+test('la propia ficha, enlazada como color actual, no es un hermano', () => {
+  const { hermanos } = cg32230().resultado();
+  assert.ok(!hermanos.some((h) => h.url.includes('62596')));
 });
 
-test('la foto del hermano se normaliza igual que las propias', () => {
-  // Sin normalizar el `:443`, la misma imagen entraria dos veces a R2.
-  for (const h of cg85700().resultado().hermanos) {
-    assert.ok(h.foto && !h.foto.includes(':443'), `${h.url} deberia venir sin puerto`);
-  }
-});
-
-test('gana la primera imagen del hermano, no la última', () => {
-  /**
-   * El proveedor emite dos `<a>` por hermano. Si algún día el segundo llevara un icono
-   * de la ruta de imágenes, pisaría la foto de verdad — y el síntoma seria la foto
-   * equivocada, no un error.
-   */
-  const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
-  a.abrirEnlace('/producto/71301-cg85700');
-  a.verImagen({ src: IMG('buena'), title: '(T) MARRON CLARO' });
-  a.verImagen({ src: IMG('despues'), title: '(T) MARRON CLARO' });
-  a.cerrarEnlace();
-  assert.equal(a.resultado().hermanos[0].foto, `${HOST}/Prelude-images/product/buena.jpg`);
-});
-
-test('la foto repetida por el zoom no se duplica', () => {
-  // La galeria emite la misma imagen dos veces: normal y class="magniflier".
-  assert.deepEqual(cg85700().resultado().fotos, [`${HOST}/Prelude-images/product/aaa1.jpg`]);
+test('la foto repetida entre miniaturas y slider no se duplica', () => {
+  assert.deepEqual(cg32230().resultado().fotos, [`${HOST}/images/product/aaa1.jpg`]);
 });
 
 test('el puerto 443 explícito se normaliza', () => {
   // Comparar los strings crudos duplicaria cada imagen contra la ya guardada.
-  assert.ok(!cg85700().resultado().fotos[0].includes(':443'));
+  assert.ok(!cg32230().resultado().fotos[0].includes(':443'));
 });
 
-test('las miniaturas de color NO son fotos del producto', () => {
-  // Colgarselas a esta variante le pondria la foto del color equivocado, y eso llega
-  // hasta el cliente que pide por WhatsApp.
-  const { fotos } = cg85700().resultado();
-  assert.equal(fotos.length, 1);
-  assert.ok(!fotos.some((f) => /bbb2|ccc3/.test(f)));
-});
-
-// --- CG86003: sin hermanos, con carrusel de recomendados ---
-
-test('los recomendados del carrusel se descartan', () => {
+test('los recomendados de «Productos Similares» se descartan', () => {
   /**
-   * EL HALLAZGO MAS IMPORTANTE DEL SPIKE. El carrusel ROTA EN CADA REQUEST: medido
-   * sobre 3 corridas, 1 imagen estable y 4 distintas cada vez. Barrerlas rompe la
-   * idempotencia de §7.5 sin producir ningun error.
-   *
-   * Se distinguen por el `alt`, que trae el codigo del OTRO producto. La hipotesis
-   * estructural —"un recomendado cuelga de un <a> a otro producto"— SE MIDIO FALSA.
+   * Cuelgan de un `<a class="thumb-link">` a OTRO producto y son miniaturas de
+   * `/images/product/thumbs/`. Dos barreras independientes: la ruta rechaza la miniatura y
+   * el corte por enlace ajeno rechaza cualquier imagen dentro del enlace.
    */
-  const a = new AcumuladorFicha(`${HOST}/producto/71803-cg86003`);
-  a.verMeta('og:title', 'Producto: CG86003 (9) AZUL');
-  a.verImagen({ src: IMG('estable'), alt: 'product-thumb' });
-  for (const otro of ['CG85524', 'CG85225', 'CG85568', 'CG85369']) {
-    a.verImagen({ src: IMG(`rota-${otro}`), alt: otro });
-  }
-
-  const r = a.resultado();
-  assert.deepEqual(r.fotos, [`${HOST}/Prelude-images/product/estable.jpg`]);
-  assert.deepEqual(r.hermanos, []);
-  assert.equal(r.colorOrigen, '(9) AZUL');
+  const r = cg32230().resultado();
+  assert.deepEqual(r.fotos, [`${HOST}/images/product/aaa1.jpg`]);
+  assert.deepEqual(r.hermanos.map((h) => h.url).filter((u) => u.includes('cg85550')), []);
 });
 
-test('un enlace a otro producto no es un color hermano', () => {
-  const a = new AcumuladorFicha(`${HOST}/producto/71803-cg86003`);
-  a.abrirEnlace('/producto/70871-cg85524');
-  a.verImagen({ src: IMG('ajena'), alt: 'product-thumb' });
+test('una imagen completa dentro del enlace a otro producto tampoco entra', () => {
+  // Si el proveedor cambiara la miniatura por la foto completa, sigue siendo del otro.
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.abrirEnlace('/producto/71552-cg85550');
+  a.verImagen({ src: IMG('ajena'), alt: 'Cartera cruzada CG85550' });
+  a.cerrarEnlace();
+  assert.deepEqual(a.resultado().fotos, []);
+});
+
+test('una miniatura suelta, fuera de todo enlace, no es foto del producto', () => {
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.verImagen({ src: THUMB('suelta'), alt: '' });
+  assert.deepEqual(a.resultado().fotos, []);
+});
+
+test('una imagen dentro del enlace de un color hermano no es de esta ficha', () => {
+  // Si algún día un swatch llevara una imagen, sería DEL HERMANO: colgársela a esta
+  // variante le pondría la foto del color equivocado.
+  const a = new AcumuladorFicha(`${HOST}/producto/62596-cg32230`);
+  a.abrirEnlace('/producto/62600-cg32230');
+  a.verImagen({ src: IMG('hermana') });
+  a.verTexto('(9) Azul');
   a.cerrarEnlace();
 
   const r = a.resultado();
-  assert.deepEqual(r.hermanos, []);
-  // Y su imagen tampoco entra como foto, aunque venga con el alt de galeria:
-  // esta dentro de un <a> a otro producto.
   assert.deepEqual(r.fotos, []);
+  assert.deepEqual(r.hermanos[0].fotos, []);
 });
 
-// --- 8735032: un color con SEIS fotos, servidas en dos rutas ---
+// --- Varias fotos en la galería ---
 
 /**
- * Reproduce el orden real de eventos de `/producto/66217-8735032`, bajado el 2026-09-09.
- *
- * Seis fotos de un solo color: una en `/Prelude-images/product/` y cinco en
- * `/Prelude-images/productimage/`. Después la galería repite las seis con
- * `class="magniflier"`, igual que en CG85700.
+ * Una galería de seis fotos: la columna de miniaturas las lista una por `<li>` y el slider
+ * las repite. NO SE PUDO VERIFICAR CONTRA UNA FICHA REAL: las 13 fichas medidas el
+ * 2026-12-15 traían una sola foto, así que esto reproduce la estructura de `ul.product-thumbs`
+ * con más de un `<li>`, no una página bajada.
  */
-function m8735032(): AcumuladorFicha {
+function galeriaDeSeis(): AcumuladorFicha {
   const a = new AcumuladorFicha(`${HOST}/producto/66217-8735032`);
-  a.verMeta('og:title', 'Producto: 8735032 (3) NEGRO');
+  a.verColorActual('(3) Negro');
 
-  const galeria = [IMG('696085d0'), ...['6f8803f2', '01e21115', '98a85f1c', 'f7ee423e', '4dbf44e7'].map(IMG_EXTRA)];
-  for (const src of galeria) a.verImagen({ src, alt: 'product-thumb' });
-  for (const src of galeria) a.verImagen({ src, alt: 'product-thumb' });
+  const galeria = ['696085d0', '6f8803f2', '01e21115', '98a85f1c', 'f7ee423e', '4dbf44e7'].map(IMG);
+  for (const src of galeria) a.verImagen({ src, alt: '' });
+  for (const src of galeria) a.verImagen({ src, alt: 'Cartera 8735032, Negro' });
 
   return a;
 }
 
-test('las fotos adicionales de la galería entran, aunque vengan de otra ruta', () => {
-  /**
-   * EL BUG QUE ESTE TEST CIERRA. `verImagen` filtraba con un `includes` de
-   * `/Prelude-images/product/` —con barra final— y las adicionales cuelgan de
-   * `/Prelude-images/productimage/`, que no lo contiene: después de `product` viene
-   * `image`, no la barra. Se descartaban en silencio, sin error y sin aviso.
-   *
-   * El síntoma llegaba hasta el cliente: un color con seis fotos en el proveedor entraba
-   * al catálogo con una. Reportado sobre 8735032, 8735036, 8134028 y 8134029.
-   */
-  assert.equal(m8735032().resultado().fotos.length, 6);
-});
-
-test('la foto principal queda PRIMERA, que es la portada de la variante', () => {
-  /**
-   * El orden es el del documento y la principal va antes que las adicionales. No es
-   * cosmético: `vincularImagen` guarda `orden`, y el índice 0 es la foto que la grilla y
-   * la miniatura del pedido muestran.
-   */
-  assert.equal(m8735032().resultado().fotos[0], `${HOST}/Prelude-images/product/696085d0.jpg`);
-});
-
-test('las adicionales repetidas por el zoom tampoco se duplican', () => {
-  // La galería emite las seis dos veces, normal y con `class="magniflier"`.
-  const { fotos } = m8735032().resultado();
+test('todas las fotos de la galería entran, sin repetirse', () => {
+  const { fotos } = galeriaDeSeis().resultado();
+  assert.equal(fotos.length, 6);
   assert.equal(new Set(fotos).size, fotos.length);
 });
 
-test('las adicionales también se normalizan: sin el puerto 443', () => {
-  // Sin normalizar, la misma imagen entraría dos veces a R2.
-  for (const f of m8735032().resultado().fotos) assert.ok(!f.includes(':443'), f);
+test('la foto principal queda PRIMERA, que es la portada de la variante', () => {
+  // `vincularImagen` guarda `orden`, y el índice 0 es la foto que la grilla muestra.
+  assert.equal(galeriaDeSeis().resultado().fotos[0], `${HOST}/images/product/696085d0.jpg`);
 });
 
-test('las seis fotos van al color de la ficha, no repartidas entre colores', () => {
-  // 8735032 no tiene hermanos: las seis son del mismo color.
-  assert.deepEqual(fotosPorColor(m8735032().resultado()), [
-    {
-      sku: '8735032-3',
-      fotos: [
-        `${HOST}/Prelude-images/product/696085d0.jpg`,
-        `${HOST}/Prelude-images/productimage/6f8803f2.jpg`,
-        `${HOST}/Prelude-images/productimage/01e21115.jpg`,
-        `${HOST}/Prelude-images/productimage/98a85f1c.jpg`,
-        `${HOST}/Prelude-images/productimage/f7ee423e.jpg`,
-        `${HOST}/Prelude-images/productimage/4dbf44e7.jpg`,
-      ],
-    },
-  ]);
-});
-
-test('una adicional dentro del enlace a otro producto sigue sin entrar', () => {
-  /**
-   * Ampliar la ruta no puede ampliar QUÉ imágenes son nuestras. Medido el 2026-09-09:
-   * `productimage/` aparece únicamente dentro de `alt="product-thumb"` y el carrusel de
-   * recomendados usa `product/` con el código del otro producto como `alt`. Igual se
-   * verifica: si el proveedor rediseñara, la regla del `alt` y la del enlace ajeno tienen
-   * que seguir mandando sobre la ruta.
-   */
-  const a = new AcumuladorFicha(`${HOST}/producto/66217-8735032`);
-  a.abrirEnlace('/producto/70871-cg85524');
-  a.verImagen({ src: IMG_EXTRA('ajena'), alt: 'product-thumb' });
-  a.cerrarEnlace();
-  a.verImagen({ src: IMG_EXTRA('recomendada'), alt: '8734089' });
-
-  assert.deepEqual(a.resultado().fotos, []);
+test('las seis fotos van al color de la ficha, normalizadas', () => {
+  const [color] = fotosPorColor(galeriaDeSeis().resultado());
+  assert.equal(color.sku, '8735032-3');
+  assert.equal(color.fotos.length, 6);
+  for (const f of color.fotos) assert.ok(!f.includes(':443'), f);
 });
 
 // --- Reglas transversales ---
@@ -279,8 +220,8 @@ test('el <title> sirve de respaldo si no hay og:title', () => {
 
 test('las imágenes fuera de la ruta del proveedor se ignoran', () => {
   const a = new AcumuladorFicha(`${HOST}/producto/71803-cg86003`);
-  a.verImagen({ src: `${HOST}/static/logo.png`, alt: 'product-thumb' });
-  a.verImagen({ src: null, alt: 'product-thumb' });
+  a.verImagen({ src: `${HOST}/static/logo.png`, alt: '' });
+  a.verImagen({ src: null, alt: '' });
   assert.deepEqual(a.resultado().fotos, []);
 });
 
@@ -291,39 +232,44 @@ test('un hermano sin nombre de color entra igual, con color nulo', () => {
   a.abrirEnlace('/producto/71301-cg85700');
   a.cerrarEnlace();
   assert.deepEqual(a.resultado().hermanos, [
-    { url: `${HOST}/producto/71301-cg85700`, colorOrigen: null, foto: null },
+    { url: `${HOST}/producto/71301-cg85700`, colorOrigen: null, fotos: [] },
   ]);
 });
 
-test('un hermano cuyo enlace no lleva imagen queda con foto nula, no rota', () => {
+test('un hermano cuyo enlace no lleva imagen queda con la lista de fotos vacía, no rota', () => {
   // El bloque de colores emite un `<a>` con la miniatura y otro con el texto: el
   // segundo no tiene imagen y no puede dejar la foto en `undefined`.
   const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
   a.abrirEnlace('/producto/71301-cg85700');
   a.verTexto('(T) MARRON CLARO');
   a.cerrarEnlace();
-  assert.equal(a.resultado().hermanos[0].foto, null);
+  assert.deepEqual(a.resultado().hermanos[0].fotos, []);
 });
 
 // --- A qué variante va cada foto ---
 
-test('fotosPorColor reparte la galería propia y la foto de cada hermano', () => {
+test('fotosPorColor reparte la galería propia y las fotos de cada hermano', () => {
   /**
    * EL BUG QUE ESTA FUNCIÓN CIERRA: sólo el color de la ficha visitada recibía fotos.
    * Los hermanos entraban como variantes y se quedaban vacíos, porque su ficha nunca se
    * visita — la saltea el corte por código de §7.4. Se veían los colores, sin imagen.
    */
-  assert.deepEqual(fotosPorColor(cg85700().resultado()), [
-    { sku: 'CG85700-3', fotos: [`${HOST}/Prelude-images/product/aaa1.jpg`] },
-    { sku: 'CG85700-T', fotos: [`${HOST}/Prelude-images/product/bbb2.jpg`] },
-    { sku: 'CG85700-B', fotos: [`${HOST}/Prelude-images/product/ccc3.jpg`] },
+  const ficha = cg32230().resultado();
+  // Las fotos de los hermanos salen de SU ficha (`traerFotosDeHermanos`), no de esta página.
+  ficha.hermanos[0].fotos = [`${HOST}/images/product/bbb2.jpg`];
+  ficha.hermanos[1].fotos = [`${HOST}/images/product/ccc3.jpg`, `${HOST}/images/product/ddd4.jpg`];
+
+  assert.deepEqual(fotosPorColor(ficha), [
+    { sku: 'CG32230-3', fotos: [`${HOST}/images/product/aaa1.jpg`] },
+    { sku: 'CG32230-9', fotos: [`${HOST}/images/product/bbb2.jpg`] },
+    { sku: 'CG32230-P', fotos: [`${HOST}/images/product/ccc3.jpg`, `${HOST}/images/product/ddd4.jpg`] },
   ]);
 });
 
 test('fotosPorColor usa el MISMO SKU que registra la variante', () => {
   // Si no coincidiera, la foto se vincularia a un SKU que no existe y el error
   // aparecería lejos de la causa.
-  const ficha = cg85700().resultado();
+  const ficha = cg32230().resultado();
   const propio = fotosPorColor(ficha)[0];
   assert.equal(propio.sku, skuDeOrigen(ficha.codigo, ficha.colorOrigen!));
 });
@@ -331,9 +277,10 @@ test('fotosPorColor usa el MISMO SKU que registra la variante', () => {
 test('fotosPorColor saltea un color sin nombre: no hay SKU donde colgar la foto', () => {
   const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
   a.abrirEnlace('/producto/71301-cg85700');
-  a.verImagen({ src: IMG('huerfana') });
   a.cerrarEnlace();
-  assert.deepEqual(fotosPorColor(a.resultado()), []);
+  const ficha = a.resultado();
+  ficha.hermanos[0].fotos = [`${HOST}/images/product/huerfana.jpg`];
+  assert.deepEqual(fotosPorColor(ficha), []);
 });
 
 test('fotosPorColor saltea un color cuyo nombre no da SKU, sin lanzar', () => {
@@ -341,10 +288,12 @@ test('fotosPorColor saltea un color cuyo nombre no da SKU, sin lanzar', () => {
   // tumbar la ficha entera: el producto ya se registró.
   const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
   a.abrirEnlace('/producto/71301-cg85700');
-  a.verImagen({ src: IMG('bbb2'), title: '...' });
+  a.verTexto('...');
   a.cerrarEnlace();
-  assert.doesNotThrow(() => fotosPorColor(a.resultado()));
-  assert.deepEqual(fotosPorColor(a.resultado()), []);
+  const ficha = a.resultado();
+  ficha.hermanos[0].fotos = [`${HOST}/images/product/bbb2.jpg`];
+  assert.doesNotThrow(() => fotosPorColor(ficha));
+  assert.deepEqual(fotosPorColor(ficha), []);
 });
 
 test('fotosPorColor no inventa una entrada para un color sin fotos', () => {
@@ -379,16 +328,18 @@ test('fotosPorColor no inventa una entrada para un color sin fotos', () => {
  * Las cuentas tienen que ser DISTINTAS entre colores: si todos tuvieran la misma, una
  * implementación que devolviera siempre la primera entrada del reparto pasaría igual.
  */
-function m8735032ConHermano(): AcumuladorFicha {
-  const a = m8735032();
+function m8735032ConHermano(): FichaExtraida {
+  const a = galeriaDeSeis();
   a.abrirEnlace('/producto/66300-8735032');
-  a.verImagen({ src: IMG('hermana'), title: '(T) MARRON CLARO' });
+  a.verTexto('(T) MARRON CLARO');
   a.cerrarEnlace();
-  return a;
+  const ficha = a.resultado();
+  ficha.hermanos[0].fotos = [`${HOST}/images/product/hermana.jpg`];
+  return ficha;
 }
 
 test('cada color cuenta SUS fotos, no las del primero del reparto', () => {
-  const ficha = m8735032ConHermano().resultado();
+  const ficha = m8735032ConHermano();
   const porColor = fotosPorColor(ficha);
 
   assert.equal(cuantasFotosDeColor(ficha, porColor, ficha.colorOrigen), 6);
@@ -401,7 +352,7 @@ test('la cuenta usa el MISMO SKU con el que se reparten las fotos', () => {
    * literal a propósito: un SKU que se calculara por otro camino podría dejar de
    * coincidir sin que ningún otro test lo notara.
    */
-  const ficha = m8735032ConHermano().resultado();
+  const ficha = m8735032ConHermano();
   const porColor = fotosPorColor(ficha);
 
   for (const entrada of porColor) {
@@ -413,12 +364,12 @@ test('la cuenta usa el MISMO SKU con el que se reparten las fotos', () => {
 });
 
 test('un color que no está en el reparto cuenta cero', () => {
-  // Un hermano que el proveedor lista con el nombre pero sin miniatura: `fotosPorColor`
+  // Un hermano que el proveedor lista con el nombre pero sin fotos: `fotosPorColor`
   // no le abre entrada porque no hay foto que colgarle, y contarlo tiene que dar 0 y no
   // reventar buscando una entrada que no existe.
   const a = new AcumuladorFicha(`${HOST}/producto/71163-cg85700`);
   a.verMeta('og:title', 'Producto: CG85700 (3) NEGRO');
-  a.verImagen({ src: IMG('aaa1'), alt: 'product-thumb' });
+  a.verImagen({ src: IMG('aaa1'), alt: '' });
   a.abrirEnlace('/producto/71301-cg85700');
   a.verTexto('(T) MARRON CLARO');
   a.cerrarEnlace();
@@ -433,7 +384,7 @@ test('un color que no está en el reparto cuenta cero', () => {
 test('un color nulo cuenta cero', () => {
   // Sin color no hay SKU, así que `registrarFicha` tampoco crea la variante: lo cuenta
   // en `coloresSinNombre`. No hay nada que ordenar y no hay nada que buscar.
-  const ficha = cg85700().resultado();
+  const ficha = cg32230().resultado();
   assert.equal(cuantasFotosDeColor(ficha, fotosPorColor(ficha), null), 0);
 });
 
@@ -444,7 +395,7 @@ test('un color del que no sale SKU cuenta cero, sin lanzar', () => {
    * error: si en vez de devolver 0 propagara, la ficha entera se iría a `scrape_errores`
    * por un color roto, cuando el producto igual se puede registrar sin él.
    */
-  const ficha = cg85700().resultado();
+  const ficha = cg32230().resultado();
   const porColor = fotosPorColor(ficha);
   assert.doesNotThrow(() => cuantasFotosDeColor(ficha, porColor, '...'));
   assert.equal(cuantasFotosDeColor(ficha, porColor, '...'), 0);
@@ -453,7 +404,7 @@ test('un color del que no sale SKU cuenta cero, sin lanzar', () => {
 test('correr la misma ficha dos veces da exactamente lo mismo', () => {
   // Es la precondicion de §7.5: sin salida determinista, el `git diff --exit-code`
   // que verifica la idempotencia no puede funcionar.
-  assert.deepEqual(cg85700().resultado(), cg85700().resultado());
+  assert.deepEqual(cg32230().resultado(), cg32230().resultado());
 });
 
 test('una URL que no es ficha se rechaza al construir', () => {
@@ -551,7 +502,7 @@ test('la unidad se separa del número y el separador se normaliza', () => {
 test('una ficha sin la tabla de medidas no las inventa', () => {
   // `null`, no una cadena vacia: la ficha publica pregunta por la descripcion para
   // decidir si dibuja el parrafo, asi que un '' le dejaria un bloque en blanco.
-  assert.equal(cg85700().resultado().medidas, null);
+  assert.equal(cg32230().resultado().medidas, null);
 });
 
 test('una celda con valor pero sin etiqueta antes no es una medida', () => {
@@ -613,25 +564,25 @@ test('las medidas no rompen el determinismo de la ficha', () => {
 test('el asterisco entre el codigo y el color no rompe el titulo', () => {
   const a = new AcumuladorFicha(`${HOST}/producto/65745-0031688`);
   a.verMeta('og:title', 'Producto: 0031688 *(O8) NARANJA/LIL');
-  a.verImagen({ src: IMG('out1'), alt: 'product-thumb' });
+  a.verImagen({ src: IMG('out1'), alt: '' });
 
   const r = a.resultado();
   assert.equal(r.colorOrigen, '(O8) NARANJA/LIL', 'el asterisco no es parte del color');
   // Sin el `:443`: `normalizarUrl` le saca el puerto por defecto, igual que en los
   // casos de arriba. El proveedor lo sirve con puerto, nosotros lo guardamos sin.
-  assert.deepEqual(r.fotos, [`${HOST}/Prelude-images/product/out1.jpg`]);
+  assert.deepEqual(r.fotos, [`${HOST}/images/product/out1.jpg`]);
 });
 
 test('con el asterisco, la foto de la galeria llega con su SKU', () => {
   const a = new AcumuladorFicha(`${HOST}/producto/65745-0031688`);
   a.verMeta('og:title', 'Producto: 0031688 *(O8) NARANJA/LIL');
-  a.verImagen({ src: IMG('out1'), alt: 'product-thumb' });
+  a.verImagen({ src: IMG('out1'), alt: '' });
 
   // Es el paso que se perdia: sin color, `fotosPorColor` devolvia [] y nadie pedia la foto.
   const porColor = fotosPorColor(a.resultado());
   assert.equal(porColor.length, 1);
   assert.equal(porColor[0]?.sku, '0031688-O8');
-  assert.deepEqual(porColor[0]?.fotos, [`${HOST}/Prelude-images/product/out1.jpg`]);
+  assert.deepEqual(porColor[0]?.fotos, [`${HOST}/images/product/out1.jpg`]);
 });
 
 test('los codigos de color reales del outlet entran, con guion y con varios digitos', () => {

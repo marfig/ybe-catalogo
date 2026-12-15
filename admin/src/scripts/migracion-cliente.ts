@@ -30,6 +30,7 @@ import {
   type AvanceMigracion,
   type Suerte,
 } from '../lib/migracion/marcha.ts';
+import type { HermanoPendiente } from '../lib/scrape/hermanos.ts';
 import { traerFotos } from './fotos.ts';
 import { postJson } from './pedidos.ts';
 
@@ -62,6 +63,8 @@ interface RespuestaFicha {
   creado?: boolean;
   omitida?: boolean;
   colores?: Array<{ sku: string; fotos: string[] }>;
+  /** Colores hermanos sin foto todavía: `traerFotos` pide la ficha de cada uno (§7.3). */
+  hermanosPendientes?: HermanoPendiente[];
   error?: string;
 }
 

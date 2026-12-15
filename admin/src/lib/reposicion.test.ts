@@ -199,7 +199,7 @@ test('fichaParaRegistro: arma el color propio primero, sin categoría de origen'
 test('fichaParaRegistro: los hermanos entran después, con su propia cuenta de fotos', () => {
   const f = fichaParaRegistro(
     ficha({
-      hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', foto: 'https://u/h1.jpg' }],
+      hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', fotos: ['https://u/h1.jpg'] }],
     })
   );
   assert.equal(f.colores.length, 2);
@@ -335,7 +335,7 @@ test('resolverCodigo: un alta trae las fotos por color, para que el cliente las 
   const scrapeId = await abrirCorrida(db);
   const fichaConHermano = ficha({
     fotos: ['https://u/negro-1.jpg', 'https://u/negro-2.jpg'],
-    hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', foto: 'https://u/marron.jpg' }],
+    hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', fotos: ['https://u/marron.jpg'] }],
   });
 
   const r = await resolverCodigo(
@@ -352,6 +352,70 @@ test('resolverCodigo: un alta trae las fotos por color, para que el cliente las 
   assert.deepEqual(r.colores, fotosPorColor(fichaConHermano));
   assert.ok(r.colores!.some((c) => c.sku === 'CG1-3' && c.fotos.length === 2));
   assert.ok(r.colores!.some((c) => c.sku === 'CG1-T' && c.fotos.length === 1));
+});
+
+test('resolverCodigo: pide UNA sola ficha y devuelve los hermanos sin foto para que los pida el navegador', async () => {
+  /**
+   * El bloque de colores ya no trae imagen (rediseño del 2026-12-15) y la foto de un hermano
+   * sólo está en SU ficha. Pero §7.3 prohíbe parsear varias fichas en una invocación: acá se
+   * baja la del código y los hermanos salen en `hermanosPendientes`, sin pedirles nada.
+   */
+  const db = base();
+  const scrapeId = await abrirCorrida(db);
+  const pedidas: string[] = [];
+  const principal = ficha({
+    fotos: ['https://u/negro.jpg'],
+    hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', fotos: [] }],
+  });
+
+  const r = await resolverCodigo(
+    ejecutor(db),
+    'CG1',
+    { scrapeId, ahora: AHORA },
+    {
+      consultarPresencia: async () => presencia('presente', { url: 'https://u/ficha' }),
+      cortesia: async () => {},
+      extraerFicha: async (url) => {
+        pedidas.push(url);
+        return principal;
+      },
+    }
+  );
+
+  assert.deepEqual(pedidas, ['https://u/ficha']);
+  assert.equal(r.desenlace, 'creado');
+  assert.deepEqual(r.hermanosPendientes, [{ sku: 'CG1-T', url: 'https://u/h1' }]);
+  // La variante del hermano se registra igual; sólo le falta la foto.
+  assert.deepEqual(
+    r.colores!.map((c) => c.sku),
+    ['CG1-3']
+  );
+});
+
+test('resolverCodigo: restaurar y resincronizar también devuelven los hermanos pendientes', async () => {
+  for (const [estado, desenlace] of [
+    ['eliminado', 'restaurado'],
+    ['importado', 'resincronizado'],
+  ] as const) {
+    const db = base();
+    const scrapeId = await abrirCorrida(db);
+    producto(db, { codigo: 'CG1', estado, slug: 'cg1' });
+
+    const r = await resolverCodigo(
+      ejecutor(db),
+      'CG1',
+      { scrapeId, ahora: AHORA },
+      {
+        consultarPresencia: async () => presencia('presente', { url: 'https://u/ficha' }),
+        cortesia: async () => {},
+        extraerFicha: async () =>
+          ficha({ hermanos: [{ url: 'https://u/h1', colorOrigen: '(T) MARRON', fotos: [] }] }),
+      }
+    );
+
+    assert.equal(r.desenlace, desenlace);
+    assert.deepEqual(r.hermanosPendientes, [{ sku: 'CG1-T', url: 'https://u/h1' }]);
+  }
 });
 
 test('resolverCodigo: un desenlace que no bajó ninguna ficha no trae colores', async () => {
