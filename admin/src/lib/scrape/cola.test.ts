@@ -6,8 +6,10 @@ import { test } from 'node:test';
 import type { Ejecutar } from '../grilla.ts';
 import {
   candidatoPorId,
+  candidatosDeCatalogoViejo,
   candidatosPorIds,
   contarAusentes,
+  contarCatalogoViejo,
   contarBarribles,
   contarPendientes,
   desmarcarBaja,
@@ -664,4 +666,73 @@ test('desmarcarBaja: un id que no existe es fallo, y no arrastra a los demás', 
 test('desmarcarBaja sin ids no escribe ni lanza', async () => {
   const db = base();
   assert.deepEqual(await desmarcarBaja(ejecutor(db), [], opciones(db)), []);
+});
+
+// --- El catálogo viejo: una cola APARTE, bajo demanda ---
+
+/**
+ * Los productos de `proveedor = 'catalogo-viejo'` no entran a la rotación general (ver
+ * `BARRIBLES`): el proveedor casi seguro ya no los publica y la marcarían de baja en cada
+ * vuelta. Pero quien opera quiere poder preguntarlo a propósito, y para eso hay esta cola.
+ */
+
+function catalogoMixto() {
+  const db = base();
+  sembrar(db, [
+    { codigo: 'CG001', proveedor: 'chenson' },
+    { codigo: 'CG002', proveedor: 'manual' },
+    { codigo: 'V003', proveedor: 'catalogo-viejo', revisado: HOY },
+    { codigo: 'V001', proveedor: 'catalogo-viejo', revisado: null },
+    { codigo: 'V002', proveedor: 'catalogo-viejo', revisado: AYER },
+    { codigo: 'V004', proveedor: 'catalogo-viejo', estado: 'eliminado' },
+  ]);
+  return db;
+}
+
+test('la cola del catálogo viejo trae sólo los de ese origen, sin los de la papelera', async () => {
+  const cola = await candidatosDeCatalogoViejo(ejecutor(catalogoMixto()));
+  assert.deepEqual(codigos(cola).sort(), ['V001', 'V002', 'V003']);
+});
+
+test('la cola del catálogo viejo respeta el orden de la cola general', async () => {
+  const cola = await candidatosDeCatalogoViejo(ejecutor(catalogoMixto()));
+  // Nunca revisado primero, y después de lo más viejo a lo más nuevo.
+  assert.deepEqual(codigos(cola), ['V001', 'V002', 'V003']);
+});
+
+test('contarCatalogoViejo cuenta los mismos que trae la cola', async () => {
+  const db = catalogoMixto();
+  assert.equal(await contarCatalogoViejo(ejecutor(db)), 3);
+});
+
+test('el catálogo viejo NO entra a la cola general ni a sus cuentas', async () => {
+  const db = catalogoMixto();
+  assert.deepEqual(codigos(await proximosABarrer(ejecutor(db), { limite: 10 })), ['CG001']);
+  assert.equal(await contarBarribles(ejecutor(db)), 1);
+  assert.equal(await contarPendientes(ejecutor(db), { desde: MANANA }), 1);
+});
+
+test('revisar el catálogo viejo no mueve la cuenta de la vuelta general', async () => {
+  const db = catalogoMixto();
+  const antes = await contarPendientes(ejecutor(db), { desde: HOY });
+
+  for (const c of await candidatosDeCatalogoViejo(ejecutor(db))) {
+    await marcar(ejecutor(db), c.id, { presencia: 'ausente', codigo: c.codigo, ahora: MANANA, url: null });
+  }
+
+  assert.equal(await contarPendientes(ejecutor(db), { desde: HOY }), antes);
+  assert.equal(await contarBarribles(ejecutor(db)), 1);
+});
+
+test('revisar el catálogo viejo deja la misma marca que el barrido normal', async () => {
+  const db = catalogoMixto();
+  const [primero] = await candidatosDeCatalogoViejo(ejecutor(db));
+  await marcar(ejecutor(db), primero.id, { presencia: 'ausente', codigo: primero.codigo, ahora: MANANA, url: null });
+
+  const fila = db.prepare('SELECT revisado_en_origen, ausente_desde FROM productos WHERE id = ?').get(primero.id) as {
+    revisado_en_origen: string;
+    ausente_desde: string;
+  };
+  assert.equal(fila.revisado_en_origen, MANANA);
+  assert.equal(fila.ausente_desde, MANANA);
 });

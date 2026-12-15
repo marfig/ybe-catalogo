@@ -49,6 +49,19 @@ export interface Candidato {
 const BARRIBLES = `p.proveedor = 'chenson' AND p.estado <> 'eliminado'`;
 
 /**
+ * El catálogo viejo: lo que `BARRIBLES` deja afuera a propósito, para revisarlo A PEDIDO.
+ *
+ * Son los de `proveedor = 'catalogo-viejo'` (migración del catálogo anterior). Se preguntan
+ * por su código igual que cualquier otro, pero NUNCA entran a la rotación automática: el
+ * proveedor casi seguro ya no los publica, y la vuelta general los marcaría de baja en cada
+ * pasada. Por eso tienen su propia cola y su propia puerta en `/barrido`.
+ *
+ * `estado <> 'eliminado'` igual que `BARRIBLES`: preguntar por la papelera es gastar un
+ * pedido en algo sobre lo que ya se decidió.
+ */
+const CATALOGO_VIEJO = `p.proveedor = 'catalogo-viejo' AND p.estado <> 'eliminado'`;
+
+/**
  * El orden de la cola.
  *
  * LOS NULOS PRIMERO —lo que nunca se revisó— y después de lo más viejo a lo más nuevo.
@@ -163,6 +176,31 @@ export async function candidatosPorIds(ejecutar: Ejecutar, ids: number[]): Promi
       ORDER BY ${ORDEN}`,
     ids
   );
+}
+
+/**
+ * Todos los productos del catálogo viejo que siguen en el catálogo, en el orden de la cola.
+ *
+ * SIN LÍMITE: son del orden de cientos y es un recorrido que alguien pidió a mano. Como la
+ * selección de la grilla, se marca con `marcar()` y NO mueve la vuelta general: los
+ * productos de acá no cuentan en `BARRIBLES`, así que ni `contarBarribles` ni
+ * `contarPendientes` los ven. Quien llama no abre vuelta (`automatico: false`).
+ */
+export async function candidatosDeCatalogoViejo(ejecutar: Ejecutar): Promise<Candidato[]> {
+  return ejecutar<Candidato>(
+    `SELECT p.id, p.codigo, p.estado, p.revisado_en_origen, p.ausente_desde
+       FROM productos p
+      WHERE ${CATALOGO_VIEJO}
+      ORDER BY ${ORDEN}`
+  );
+}
+
+/** Cuántos hay en el catálogo viejo. Es el número del botón que lo revisa. */
+export async function contarCatalogoViejo(ejecutar: Ejecutar): Promise<number> {
+  const [fila] = await ejecutar<{ cantidad: number }>(
+    `SELECT COUNT(*) AS cantidad FROM productos p WHERE ${CATALOGO_VIEJO}`
+  );
+  return fila?.cantidad ?? 0;
 }
 
 /** Cuántos productos hay para revisar en total. Da el denominador del progreso. */

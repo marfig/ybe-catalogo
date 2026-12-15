@@ -18,12 +18,19 @@ import { env } from 'cloudflare:workers';
 import Panel from '../layouts/Panel.astro';
 import { ejecutorD1 } from '../lib/d1.ts';
 import { haceCuanto } from '../lib/publicaciones.ts';
-import { interpretarPostDeBarrido, restoDelBarrido } from '../lib/scrape/barrido.ts';
+import {
+  COLA_CATALOGO_VIEJO,
+  interpretarPostDeBarrido,
+  pideCatalogoViejo,
+  restoDelBarrido,
+} from '../lib/scrape/barrido.ts';
 import {
   LIMITE_BARRIDO,
+  candidatosDeCatalogoViejo,
   candidatosPorIds,
   contarAusentes,
   contarBarribles,
+  contarCatalogoViejo,
   contarPendientes,
   proximosABarrer,
   type Candidato,
@@ -70,6 +77,19 @@ if (Astro.request.method === 'POST') {
   seleccionados = await candidatosPorIds(ejecutar, pedido.ids);
 }
 
+/**
+ * LA COLA DEL CATÁLOGO VIEJO es una tercera puerta a esta misma pantalla, y se pide por GET
+ * (`?cola=catalogo-viejo`): mirarla no escribe nada. Se trata como una selección a mano —
+ * `automatico: 'no'`, sin resto que anunciar— porque no es la rotación general: no abre ni
+ * mueve la vuelta, y sus productos no cuentan en `contarBarribles` ni en `contarPendientes`.
+ *
+ * Un POST de la grilla manda sobre ella: una selección tildada es una pregunta más
+ * específica que «todo el catálogo viejo».
+ */
+const catalogoViejo =
+  seleccionados === null && pideCatalogoViejo(Astro.url.searchParams.get('cola'));
+if (catalogoViejo) seleccionados = await candidatosDeCatalogoViejo(ejecutar);
+
 const ahora = new Date().toISOString();
 const abierta = await corridaEnCurso(ejecutar, { ahora });
 
@@ -105,9 +125,10 @@ const plan = planDeVuelta({ vuelta, pendientesDeLaAbierta, total });
  */
 if (plan.cerrar !== null) await cerrarVuelta(ejecutar, plan.cerrar, { ahora });
 
-const [automatica, yaDeBaja] = await Promise.all([
+const [automatica, yaDeBaja, enCatalogoViejo] = await Promise.all([
   proximosABarrer(ejecutar, { limite: LIMITE_BARRIDO, desde: plan.desde }),
   contarAusentes(ejecutar),
+  contarCatalogoViejo(ejecutar),
 ]);
 
 /** Una selección de la grilla manda sobre la cola automática. */
@@ -169,6 +190,35 @@ const paraElNavegador = JSON.stringify(cola.map((c) => ({ id: c.id, codigo: c.co
     ) : null
   }
 
+  {/* La puerta al catálogo viejo: aparte de la revisión general, a propósito. No se ofrece
+      mientras se está en él (ya se está) ni si no queda ninguno. */}
+  {
+    catalogoViejo ? (
+      <p class="nota">
+        Estás revisando el <strong>catálogo viejo</strong>, aparte de la revisión general.{' '}
+        <a href="/barrido">Volver a la revisión general</a>
+      </p>
+    ) : enCatalogoViejo > 0 ? (
+      <section class="resumen">
+        <p>
+          <strong>Catálogo viejo:</strong> {enCatalogoViejo}{' '}
+          {enCatalogoViejo === 1 ? 'producto' : 'productos'} de la carga anterior. La
+          revisión general no los pregunta, porque el proveedor casi seguro ya no los
+          publica y los marcaría de baja en cada vuelta.
+        </p>
+        <p class="pie-guardar">
+          <a class="boton-enlace secundario" href={`/barrido?cola=${COLA_CATALOGO_VIEJO}`}>
+            Revisar catálogo viejo
+          </a>
+        </p>
+        <p class="nota">
+          Se revisan todos a un pedido por segundo. Marca igual que la revisión general y
+          no mueve su vuelta.
+        </p>
+      </section>
+    ) : null
+  }
+
   {
     cola.length === 0 ? (
       <p class="vacio">
@@ -180,7 +230,9 @@ const paraElNavegador = JSON.stringify(cola.map((c) => ({ id: c.id, codigo: c.co
          * Lo tildado se revisa sin importar el origen ni el estado, así que acá una lista
          * vacía sólo puede ser que esos productos ya no existan.
          */}
-        {aMano
+        {catalogoViejo
+          ? 'No queda ningún producto del catálogo viejo para revisar.'
+          : aMano
           ? 'Ninguno de los productos que tildaste sigue existiendo: puede que se hayan borrado desde otra pestaña.'
           : 'No hay nada en la cola. La revisión automática recorre sólo los productos que salieron del proveedor; para revisar cualquier otro, tildalo en la grilla y mandalo desde ahí.'}
         {' '}
@@ -215,7 +267,13 @@ const paraElNavegador = JSON.stringify(cola.map((c) => ({ id: c.id, codigo: c.co
             </strong>{' '}
             al proveedor, así que tarda {duracion}.
           </p>
-          {aMano ? (
+          {catalogoViejo ? (
+            <p class="nota">
+              Son todos los del catálogo viejo. Es probable que el proveedor ya no publique
+              muchos: quedan <strong>marcados como dados de baja</strong> para que decidas
+              vos desde la grilla. No se borra nada.
+            </p>
+          ) : aMano ? (
             <p class="nota">
               Son los que tildaste en la grilla. Se empieza por los que hace más tiempo
               que nadie revisa, no por el orden en que los elegiste.

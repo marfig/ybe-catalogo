@@ -13,6 +13,19 @@
  */
 import type { Presencia } from './presencia.ts';
 
+/**
+ * El valor de `?cola=` que pide revisar el catálogo viejo, en vez de la cola general.
+ *
+ * Es un GET a propósito: mirar la pantalla no escribe nada, y la corrida recién empieza
+ * cuando se aprieta «Empezar a revisar» (mismo criterio que `abrir.ts` con la vuelta).
+ */
+export const COLA_CATALOGO_VIEJO = 'catalogo-viejo';
+
+/** ¿Este `?cola=` pide la cola del catálogo viejo? Sólo el valor exacto. */
+export function pideCatalogoViejo(valor: string | null | undefined): boolean {
+  return valor === COLA_CATALOGO_VIEJO;
+}
+
 /** Lo que puede pedir un POST a `/barrido`. */
 export type PostDeBarrido =
   | { tipo: 'cerrar'; scrapeId: number }

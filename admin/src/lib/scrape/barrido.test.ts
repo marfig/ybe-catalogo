@@ -5,6 +5,7 @@ import {
   AVANCE_INICIAL,
   interpretarPostDeBarrido,
   continuarDespuesDe,
+  pideCatalogoViejo,
   porcentaje,
   restoDelBarrido,
   revisados,
@@ -240,4 +241,13 @@ test('un pendiente que no es un numero no inventa un boton', () => {
   assert.deepEqual(continuarDespuesDe('857' as unknown as number, { automatico: true }), {
     tipo: 'nada',
   });
+});
+
+// --- La cola del catálogo viejo ---
+
+test('pideCatalogoViejo sólo reconoce el valor exacto', () => {
+  assert.equal(pideCatalogoViejo('catalogo-viejo'), true);
+  for (const otro of [null, '', 'catalogo', 'CATALOGO-VIEJO', 'chenson']) {
+    assert.equal(pideCatalogoViejo(otro), false, String(otro));
+  }
 });
