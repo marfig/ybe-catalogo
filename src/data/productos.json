@@ -2225,6 +2225,48 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 21 x 28 x 9 cm.",
+    "id": "bandolera-135",
+    "nombre": "bandolera",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85839"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9e83ec662ec161ad"
+          }
+        ],
+        "sku": "CG85839-D"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ce3c24b782485157"
+          }
+        ],
+        "sku": "CG85839-B"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "bandolera-dama"
@@ -12701,6 +12743,312 @@
           }
         ],
         "sku": "CG85828-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 16 x 30 x 9 cm.",
+    "id": "bandolera-pequena-82",
+    "nombre": "bandolera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85795"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [],
+        "sku": "CG85795-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4ef463e57d54d610"
+          }
+        ],
+        "sku": "CG85795-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5378697f95d1ff55"
+          }
+        ],
+        "sku": "CG85795-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 19 x 27 x 9 cm.",
+    "id": "bandolera-pequena-83",
+    "nombre": "bandolera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85812"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5ede2679de5f5c1b"
+          }
+        ],
+        "sku": "CG85812-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4d76efd632435b36"
+          }
+        ],
+        "sku": "CG85812-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f7909010c3e62b05"
+          }
+        ],
+        "sku": "CG85812-D"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e89f721ff53fd565"
+          }
+        ],
+        "sku": "CG85812-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 14 x 21 x 10 cm.",
+    "id": "bandolera-pequena-84",
+    "nombre": "bandolera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85819"
+    },
+    "precio": 205000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2d9ec68588a71c93"
+          }
+        ],
+        "sku": "CG85819-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ed00ef3a5c87b97c"
+          }
+        ],
+        "sku": "CG85819-W"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/17a50aaad8c2fcab"
+          }
+        ],
+        "sku": "CG85819-T"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 17 x 23 x 8 cm.",
+    "id": "bandolera-pequena-85",
+    "nombre": "bandolera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85822"
+    },
+    "precio": 189000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/014a6c21bed195f4"
+          }
+        ],
+        "sku": "CG85822-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/078dc64ad6fd80ce"
+          }
+        ],
+        "sku": "CG85822-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d7b0eeef111c9937"
+          }
+        ],
+        "sku": "CG85822-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "bandolera-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 16 x 24 x 7 cm.",
+    "id": "bandolera-pequena-86",
+    "nombre": "bandolera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85835"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1774ba88cc80dd3b"
+          }
+        ],
+        "sku": "CG85835-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bbcab2dd16995bfd"
+          }
+        ],
+        "sku": "CG85835-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/267cf093a92d8b34"
+          }
+        ],
+        "sku": "CG85835-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bbd1009368327474"
+          }
+        ],
+        "sku": "CG85835-W"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/89c87f72c7489ad7"
+          }
+        ],
+        "sku": "CG85835-M"
       }
     ]
   },
@@ -31003,6 +31351,74 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 21 x 36 x 14 cm.",
+    "id": "cartera-de-brazo-16",
+    "nombre": "cartera de brazo",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85807"
+    },
+    "precio": 205000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8067883d7c37272d"
+          }
+        ],
+        "sku": "CG85807-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1b48930afeb0e4b7"
+          }
+        ],
+        "sku": "CG85807-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b168e0c1f9ee15e7"
+          }
+        ],
+        "sku": "CG85807-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3237afd586ac43cf"
+          }
+        ],
+        "sku": "CG85807-M"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "carteras"
@@ -31669,6 +32085,116 @@
           }
         ],
         "sku": "CG85491-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 16 x 27 x 10 cm.",
+    "id": "cartera-de-brazo-pequeno-2",
+    "nombre": "cartera de brazo pequeño",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85815"
+    },
+    "precio": 189000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b3f58e6e59f585b2"
+          }
+        ],
+        "sku": "CG85815-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2f15aebdc0a6129a"
+          }
+        ],
+        "sku": "CG85815-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b028e38adfc9174f"
+          }
+        ],
+        "sku": "CG85815-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 28 x 11 cm.",
+    "id": "cartera-de-brazo-pequeno-3",
+    "nombre": "cartera de brazo pequeño",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85816"
+    },
+    "precio": 210000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/117d3adcadd84181"
+          }
+        ],
+        "sku": "CG85816-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0cd83651d9bae541"
+          }
+        ],
+        "sku": "CG85816-W"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e538f84c2c2d15b6"
+          }
+        ],
+        "sku": "CG85816-T"
       }
     ]
   },
@@ -35123,6 +35649,158 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 28 x 31 x 10 cm.",
+    "id": "cartera-grande-46",
+    "nombre": "cartera grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85837"
+    },
+    "precio": 212000,
+    "variantes": [
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ddc72d3b9e055442"
+          }
+        ],
+        "sku": "CG85837-D"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/754d60a9f391783a"
+          }
+        ],
+        "sku": "CG85837-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 29 x 40 x 13 cm.",
+    "id": "cartera-grande-47",
+    "nombre": "cartera grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85974"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4836875699bb4da1"
+          }
+        ],
+        "sku": "CG85974-3"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6a52243ba2831499"
+          }
+        ],
+        "sku": "CG85974-2"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0b7f271bfcf18a39"
+          }
+        ],
+        "sku": "CG85974-T"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 27 x 34 x 13 cm.",
+    "id": "cartera-grande-48",
+    "nombre": "cartera grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85975"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b42c2b41b76e7878"
+          }
+        ],
+        "sku": "CG85975-3"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/06496e55c7f6c43b"
+          }
+        ],
+        "sku": "CG85975-2"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ceb03ace36940da1"
+          }
+        ],
+        "sku": "CG85975-T"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "carteras"
@@ -35778,6 +36456,595 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 29 x 14 cm.",
+    "id": "cartera-mediana-100",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85791"
+    },
+    "precio": 215000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/923873f8c5c0177b"
+          }
+        ],
+        "sku": "CG85791-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b69fecfa2c4d3cde"
+          }
+        ],
+        "sku": "CG85791-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/56497181ec9e5bb8"
+          }
+        ],
+        "sku": "CG85791-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 27 x 15 cm.",
+    "id": "cartera-mediana-101",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85794"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f12cbac3ccf90db9"
+          }
+        ],
+        "sku": "CG85794-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/02aad490a086fcc4"
+          }
+        ],
+        "sku": "CG85794-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/25558f56948a2164"
+          }
+        ],
+        "sku": "CG85794-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 31 x 12 cm.",
+    "id": "cartera-mediana-102",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85802"
+    },
+    "precio": 205000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a63de5105918bc88"
+          }
+        ],
+        "sku": "CG85802-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c7cc8a35f4e110b2"
+          }
+        ],
+        "sku": "CG85802-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/41b29562d64b8b8a"
+          }
+        ],
+        "sku": "CG85802-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 30 x 11 cm.",
+    "id": "cartera-mediana-103",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85803"
+    },
+    "precio": 220000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/930c526b119d3e38"
+          }
+        ],
+        "sku": "CG85803-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/961ddbab9f7116d6"
+          }
+        ],
+        "sku": "CG85803-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/025548843ecf693d"
+          }
+        ],
+        "sku": "CG85803-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 32 x 12 cm.",
+    "id": "cartera-mediana-104",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85804"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/15fbed605bb222e4"
+          }
+        ],
+        "sku": "CG85804-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/429b86f26b453cc5"
+          }
+        ],
+        "sku": "CG85804-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/cc8336e1ef01ef2b"
+          }
+        ],
+        "sku": "CG85804-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 25 x 35 x 10 cm.",
+    "id": "cartera-mediana-105",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85808"
+    },
+    "precio": 220000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3b677baf1756ee2f"
+          }
+        ],
+        "sku": "CG85808-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0db3677691b58997"
+          }
+        ],
+        "sku": "CG85808-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/63d317f4a2ed43e5"
+          }
+        ],
+        "sku": "CG85808-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3f86d1b57c1a659b"
+          }
+        ],
+        "sku": "CG85808-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 37 x 12 cm.",
+    "id": "cartera-mediana-106",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85810"
+    },
+    "precio": 219000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/08c057bcb3d748e5"
+          }
+        ],
+        "sku": "CG85810-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/45e719adc59b2ad4"
+          }
+        ],
+        "sku": "CG85810-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e9cfcc6723df4a8e"
+          }
+        ],
+        "sku": "CG85810-D"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d6dc1415619dcfed"
+          }
+        ],
+        "sku": "CG85810-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 31 x 10 cm.",
+    "id": "cartera-mediana-107",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85811"
+    },
+    "precio": 219000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8e2f07597a278fe5"
+          }
+        ],
+        "sku": "CG85811-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e9f6b5f6df7a0a7d"
+          }
+        ],
+        "sku": "CG85811-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7839af72e52b67d7"
+          }
+        ],
+        "sku": "CG85811-D"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/110e63c84bed241c"
+          }
+        ],
+        "sku": "CG85811-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 34 x 10 cm.",
+    "id": "cartera-mediana-108",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85813"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9b261c11d2ff222d"
+          }
+        ],
+        "sku": "CG85813-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e1b776e70d98652b"
+          }
+        ],
+        "sku": "CG85813-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ff9fa74fa0876277"
+          }
+        ],
+        "sku": "CG85813-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 32 x 8 cm.",
+    "id": "cartera-mediana-109",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85814"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/69d25a9582b68642"
+          }
+        ],
+        "sku": "CG85814-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/42989054da04e445"
+          }
+        ],
+        "sku": "CG85814-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/69d3abd4b1f48a35"
+          }
+        ],
+        "sku": "CG85814-D"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "carteras"
@@ -35820,6 +37087,634 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 30 x 12 cm.",
+    "id": "cartera-mediana-110",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85817"
+    },
+    "precio": 228000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1093474f11135d84"
+          }
+        ],
+        "sku": "CG85817-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bf71988d860b6b5e"
+          }
+        ],
+        "sku": "CG85817-W"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1491dfc6a9da72eb"
+          }
+        ],
+        "sku": "CG85817-T"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 30 x 14 cm.",
+    "id": "cartera-mediana-111",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85818"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1d934908f586ac85"
+          }
+        ],
+        "sku": "CG85818-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f5b516ef480b3f4b"
+          }
+        ],
+        "sku": "CG85818-W"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0cf11a2e610a0208"
+          }
+        ],
+        "sku": "CG85818-T"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 21 x 33 x 13 cm.",
+    "id": "cartera-mediana-112",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85820"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6790428746792970"
+          }
+        ],
+        "sku": "CG85820-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/18eef7e159e9dbcb"
+          }
+        ],
+        "sku": "CG85820-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5c76e38b764b6ce1"
+          }
+        ],
+        "sku": "CG85820-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 21 x 29 x 13 cm.",
+    "id": "cartera-mediana-113",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85829"
+    },
+    "precio": 220000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3ac870e418fb5145"
+          }
+        ],
+        "sku": "CG85829-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8c660960f99f7ac9"
+          }
+        ],
+        "sku": "CG85829-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/280186a290e77abe"
+          }
+        ],
+        "sku": "CG85829-W"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 35 x 14 cm.",
+    "id": "cartera-mediana-114",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85830"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3c8b1a7ed878c4f4"
+          }
+        ],
+        "sku": "CG85830-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/339521ab41b8ad06"
+          }
+        ],
+        "sku": "CG85830-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6dbc93dfe37c968b"
+          }
+        ],
+        "sku": "CG85830-W"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 32 x 10 cm.",
+    "id": "cartera-mediana-115",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85834"
+    },
+    "precio": 239000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/37c0c28401be22d5"
+          }
+        ],
+        "sku": "CG85834-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/27007cab93a91637"
+          }
+        ],
+        "sku": "CG85834-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/73734ae4d8121796"
+          }
+        ],
+        "sku": "CG85834-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/28cb238c1995eda2"
+          }
+        ],
+        "sku": "CG85834-W"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/29059d918ce44eb4"
+          }
+        ],
+        "sku": "CG85834-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 33 x 14 cm.",
+    "id": "cartera-mediana-116",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85840"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/585495be9b37e648"
+          }
+        ],
+        "sku": "CG85840-3"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/610a0498773226cc"
+          }
+        ],
+        "sku": "CG85840-B"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d6a530fc0185f3b8"
+          }
+        ],
+        "sku": "CG85840-T"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8c68f579ca9d558e"
+          }
+        ],
+        "sku": "CG85840-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 24 x 27 x 15 cm.",
+    "id": "cartera-mediana-117",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85842"
+    },
+    "precio": 205000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d1b31185bb1b641b"
+          }
+        ],
+        "sku": "CG85842-3"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bf73f6fbc71c5d45"
+          }
+        ],
+        "sku": "CG85842-B"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5624b5ce56ce9872"
+          }
+        ],
+        "sku": "CG85842-T"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/95ceb07c7446877f"
+          }
+        ],
+        "sku": "CG85842-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 32 x 14 cm.",
+    "id": "cartera-mediana-118",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85858"
+    },
+    "precio": 228000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/340b7c3682075e2c"
+          }
+        ],
+        "sku": "CG85858-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ad2ccf848d42e8c0"
+          }
+        ],
+        "sku": "CG85858-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5310481f7be8b4d5"
+          }
+        ],
+        "sku": "CG85858-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f070c6d586a09eaa"
+          }
+        ],
+        "sku": "CG85858-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 26 x 10 cm.",
+    "id": "cartera-mediana-119",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85860"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7316fd7597ae2d93"
+          }
+        ],
+        "sku": "CG85860-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c02489cea1ff520e"
+          }
+        ],
+        "sku": "CG85860-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/60a7ec6c3c885094"
+          }
+        ],
+        "sku": "CG85860-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1bf7dbb4298119c2"
+          }
+        ],
+        "sku": "CG85860-M"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "carteras"
@@ -35858,6 +37753,61 @@
           }
         ],
         "sku": "CG85559-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 37 x 12 cm.",
+    "id": "cartera-mediana-120",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85976"
+    },
+    "precio": 188000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3cbe6dd7d1f5eb65"
+          }
+        ],
+        "sku": "CG85976-3"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bb959270e1ebebed"
+          }
+        ],
+        "sku": "CG85976-2"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/48a7462418770000"
+          }
+        ],
+        "sku": "CG85976-T"
       }
     ]
   },
@@ -40739,6 +42689,171 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 30 x 14 cm.",
+    "id": "cartera-mediana-97",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85788"
+    },
+    "precio": 219000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/60fab9eba2124b6d"
+          }
+        ],
+        "sku": "CG85788-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/15fc5c0d3feef0e9"
+          }
+        ],
+        "sku": "CG85788-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e459a31533e9722d"
+          }
+        ],
+        "sku": "CG85788-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 36 x 14 cm.",
+    "id": "cartera-mediana-98",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85789"
+    },
+    "precio": 219000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5b2d2fde98f9a431"
+          }
+        ],
+        "sku": "CG85789-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f3483a54c4bc081e"
+          }
+        ],
+        "sku": "CG85789-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a90bbd6b9a3d7b80"
+          }
+        ],
+        "sku": "CG85789-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 34 x 11 cm.",
+    "id": "cartera-mediana-99",
+    "nombre": "cartera mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85790"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1b161f9c141620ba"
+          }
+        ],
+        "sku": "CG85790-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8b833c50faf97499"
+          }
+        ],
+        "sku": "CG85790-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7fe9d7f5510e5c93"
+          }
+        ],
+        "sku": "CG85790-D"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-11-09",
     "categorias": [
       "carteras"
@@ -40944,6 +43059,239 @@
           }
         ],
         "sku": "CG85494-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 25 x 30 x 8 cm.",
+    "id": "cartera-mediana-grande-10",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85859"
+    },
+    "precio": 228000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/14ae0f8498579e3c"
+          }
+        ],
+        "sku": "CG85859-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/26c0274b7338fce7"
+          }
+        ],
+        "sku": "CG85859-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0b7002aaa1750303"
+          }
+        ],
+        "sku": "CG85859-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e8f00570a6a1a045"
+          }
+        ],
+        "sku": "CG85859-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 23 x 39 x 13 cm.",
+    "id": "cartera-mediana-grande-11",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85861"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e123c089a065e122"
+          }
+        ],
+        "sku": "CG85861-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/921d353654f407ba"
+          }
+        ],
+        "sku": "CG85861-W"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/043ce0afe0ebf740"
+          }
+        ],
+        "sku": "CG85861-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 26 x 36 x 14 cm.",
+    "id": "cartera-mediana-grande-12",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85862"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/14cacf2d3d302b05"
+          }
+        ],
+        "sku": "CG85862-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/07f378727877c596"
+          }
+        ],
+        "sku": "CG85862-W"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d328266df657187f"
+          }
+        ],
+        "sku": "CG85862-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 26 x 30 x 11 cm.",
+    "id": "cartera-mediana-grande-13",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85863"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0b1331add43bc170"
+          }
+        ],
+        "sku": "CG85863-3"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a52258576293737f"
+          }
+        ],
+        "sku": "CG85863-W"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/88399d1872ba6d4f"
+          }
+        ],
+        "sku": "CG85863-B"
       }
     ]
   },
@@ -41219,6 +43567,197 @@
           }
         ],
         "sku": "CG85753-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 26 x 31 x 12 cm.",
+    "id": "cartera-mediana-grande-7",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85806"
+    },
+    "precio": 220000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ac8b8477beb81769"
+          }
+        ],
+        "sku": "CG85806-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8ec25212ae3b7b81"
+          }
+        ],
+        "sku": "CG85806-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6290012a6557f02a"
+          }
+        ],
+        "sku": "CG85806-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4b72daa103206bde"
+          }
+        ],
+        "sku": "CG85806-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 25 x 35 x 12 cm.",
+    "id": "cartera-mediana-grande-8",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85833"
+    },
+    "precio": 220000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6928fa411649cb87"
+          }
+        ],
+        "sku": "CG85833-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/449f72651470290a"
+          }
+        ],
+        "sku": "CG85833-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f1dfeec5847a8e06"
+          }
+        ],
+        "sku": "CG85833-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2a8682e456217802"
+          }
+        ],
+        "sku": "CG85833-W"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/24c87d1902ec326b"
+          }
+        ],
+        "sku": "CG85833-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 25 x 36 x 12 cm.",
+    "id": "cartera-mediana-grande-9",
+    "nombre": "cartera mediana grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85838"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/065b5704009ddf5d"
+          }
+        ],
+        "sku": "CG85838-D"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7b2ebcfe770d4e70"
+          }
+        ],
+        "sku": "CG85838-B"
       }
     ]
   },
@@ -43114,6 +45653,239 @@
           }
         ],
         "sku": "CG85502-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 17 x 26 x 8 cm.",
+    "id": "cartera-pequena-40",
+    "nombre": "cartera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85805"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3eb113c0503020ca"
+          }
+        ],
+        "sku": "CG85805-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7fb0b048775c2adf"
+          }
+        ],
+        "sku": "CG85805-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9c9989034493bd5e"
+          }
+        ],
+        "sku": "CG85805-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 19 x 26 x 12 cm.",
+    "id": "cartera-pequena-41",
+    "nombre": "cartera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85809"
+    },
+    "precio": 198000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/42bb2a34f5cea4e4"
+          }
+        ],
+        "sku": "CG85809-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/75d71e0fa520d4fd"
+          }
+        ],
+        "sku": "CG85809-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7f8683003e8eda4b"
+          }
+        ],
+        "sku": "CG85809-D"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7201124e41098a6e"
+          }
+        ],
+        "sku": "CG85809-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 16 x 17 x 9 cm.",
+    "id": "cartera-pequena-42",
+    "nombre": "cartera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85831"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7ca2621eb15f3c98"
+          }
+        ],
+        "sku": "CG85831-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9f87cd6757a92e23"
+          }
+        ],
+        "sku": "CG85831-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/75fde7cc0a6b4183"
+          }
+        ],
+        "sku": "CG85831-W"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "carteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 16 x 26 x 10 cm.",
+    "id": "cartera-pequena-43",
+    "nombre": "cartera pequeña",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85832"
+    },
+    "precio": 205000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6cae03f52baa9c29"
+          }
+        ],
+        "sku": "CG85832-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7c0e346989e81613"
+          }
+        ],
+        "sku": "CG85832-E"
+      },
+      {
+        "color": "Crema Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f422be75295a0cb1"
+          }
+        ],
+        "sku": "CG85832-W"
       }
     ]
   },
@@ -84499,6 +87271,129 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 33 x 29 x 13 cm.",
+    "id": "mochila-mediana-22",
+    "nombre": "mochila mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85792"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/833f106cc8d4c546"
+          }
+        ],
+        "sku": "CG85792-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c1fb6336426a5fb0"
+          }
+        ],
+        "sku": "CG85792-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d310f7f2caf4dcdb"
+          }
+        ],
+        "sku": "CG85792-D"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 30 x 27 x 12 cm.",
+    "id": "mochila-mediana-23",
+    "nombre": "mochila mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85841"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c77b3f768c976d3b"
+          }
+        ],
+        "sku": "CG85841-3"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f59e5d2b75b38308"
+          }
+        ],
+        "sku": "CG85841-B"
+      },
+      {
+        "color": "Marrón Claro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/95761f4378339e68"
+          }
+        ],
+        "sku": "CG85841-T"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/589d14d7c2ff319f"
+          }
+        ],
+        "sku": "CG85841-M"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "mochila-dama"
@@ -90245,6 +93140,103 @@
     ]
   },
   {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 28 x 28 x 9 cm.",
+    "id": "mochilita",
+    "nombre": "mochilita",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85821"
+    },
+    "precio": 219000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/02ecb29db09ccbd7"
+          }
+        ],
+        "sku": "CG85821-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/684915acb2702d05"
+          }
+        ],
+        "sku": "CG85821-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/221b9d3b0ca13c01"
+          }
+        ],
+        "sku": "CG85821-B"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 33 x 31 x 13 cm.",
+    "id": "mochilita-2",
+    "nombre": "mochilita",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85836"
+    },
+    "precio": 225000,
+    "variantes": [
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/204cc13ae269356a"
+          }
+        ],
+        "sku": "CG85836-D"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b2e30cd3e23c8032"
+          }
+        ],
+        "sku": "CG85836-B"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-08-27",
     "categorias": [
       "mochila-infantil"
@@ -90470,6 +93462,61 @@
           }
         ],
         "sku": "8734218-U"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "mochila-dama"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 32 x 30 x 15 cm.",
+    "id": "mochilita-mediana",
+    "nombre": "mochilita mediana",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "CG85801"
+    },
+    "precio": 189000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b40d4076a8068631"
+          }
+        ],
+        "sku": "CG85801-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/aef0071706eae1de"
+          }
+        ],
+        "sku": "CG85801-E"
+      },
+      {
+        "color": "Marrón Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/247df5a4a4dc86ae"
+          }
+        ],
+        "sku": "CG85801-D"
       }
     ]
   },
@@ -91275,6 +94322,35 @@
           }
         ],
         "sku": "1720750-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-16",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 14 x 29 x 11 cm.",
+    "id": "neceser-doble-cierre",
+    "nombre": "Neceser doble cierre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1735339"
+    },
+    "precio": 79000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e8563e5a1c9b5176"
+          }
+        ],
+        "sku": "1735339-3"
       }
     ]
   },
