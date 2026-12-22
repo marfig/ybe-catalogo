@@ -33328,7 +33328,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-22",
     "categorias": [
       "carteras"
     ],
@@ -33951,7 +33952,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-22",
     "categorias": [
       "carteras"
     ],
@@ -79075,7 +79077,8 @@
     ]
   },
   {
-    "actualizado": "2026-10-01",
+    "activo": false,
+    "actualizado": "2026-12-22",
     "categorias": [
       "mochila-infantil"
     ],
