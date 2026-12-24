@@ -4817,7 +4817,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-24",
     "categorias": [
       "bandolera-dama"
     ],
@@ -11583,7 +11584,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-24",
     "categorias": [
       "bandolera-dama"
     ],
@@ -24346,7 +24348,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-26",
+    "activo": false,
+    "actualizado": "2026-12-24",
     "categorias": [
       "carteras"
     ],
@@ -41872,7 +41875,8 @@
     ]
   },
   {
-    "actualizado": "2026-11-09",
+    "activo": false,
+    "actualizado": "2026-12-24",
     "categorias": [
       "carteras"
     ],
@@ -76366,7 +76370,8 @@
     ]
   },
   {
-    "actualizado": "2026-09-10",
+    "activo": false,
+    "actualizado": "2026-12-24",
     "categorias": [
       "mochila-infantil"
     ],
