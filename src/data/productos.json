@@ -7182,6 +7182,61 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "bandoleras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 34 x 19 x 6 cm",
+    "id": "bandolera-cruzada-9",
+    "nombre": "bandolera cruzada",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "6535353"
+    },
+    "precio": 145000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6c27e4340afd74cc"
+          }
+        ],
+        "sku": "6535353-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9593bea0d6fdd858"
+          }
+        ],
+        "sku": "6535353-9"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2dbe506e4ea31d75"
+          }
+        ],
+        "sku": "6535353-A"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "bandolera-dama"
@@ -18465,6 +18520,61 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "bolsos"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 25 x 40 x 20 cm",
+    "id": "bolso-de-viaje-pequeno-impermeable",
+    "nombre": "bolso de viaje pequeño impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "4535351"
+    },
+    "precio": 169000,
+    "variantes": [
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7565c50055556704"
+          }
+        ],
+        "sku": "4535351-9"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5dcb8642c33ad003"
+          }
+        ],
+        "sku": "4535351-A"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d4ad188fbbde7617"
+          }
+        ],
+        "sku": "4535351-3"
+      }
+    ]
+  },
+  {
     "activo": false,
     "actualizado": "2026-12-18",
     "categorias": [
@@ -19653,6 +19763,48 @@
           }
         ],
         "sku": "4732968-33"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "loncheras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 22 x 27 x 18 cm",
+    "id": "bolso-termico-mediano",
+    "nombre": "bolso térmico mediano",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "4735377"
+    },
+    "precio": 135000,
+    "variantes": [
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/11fc0f4784e09747"
+          }
+        ],
+        "sku": "4735377-M"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/dd37dcbd09c7032f"
+          }
+        ],
+        "sku": "4735377-3"
       }
     ]
   },
@@ -86050,6 +86202,184 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 47 x 28 x 10 cm",
+    "id": "mochila-grande-10",
+    "nombre": "mochila grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8735342"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bf746ea82090bdce"
+          }
+        ],
+        "sku": "8735342-E"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/487c45baa894e1e0"
+          }
+        ],
+        "sku": "8735342-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7fcffa5035e86264"
+          }
+        ],
+        "sku": "8735342-9"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/099908f210e39506"
+          }
+        ],
+        "sku": "8735342-2"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 46 x 31 x 10 cm",
+    "id": "mochila-grande-11",
+    "nombre": "mochila grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8735343"
+    },
+    "precio": 185000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ee3c6d28cab43d70"
+          }
+        ],
+        "sku": "8735343-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/73ebd5bd266830d3"
+          }
+        ],
+        "sku": "8735343-9"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e359c50bbbbbb7cf"
+          }
+        ],
+        "sku": "8735343-E"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f1823bd7266a4a22"
+          }
+        ],
+        "sku": "8735343-2"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-infantil"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 45 x 36 x 13 cm",
+    "id": "mochila-grande-12",
+    "nombre": "mochila grande",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8735375"
+    },
+    "precio": 198000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2f3a9751cefde73c"
+          }
+        ],
+        "sku": "8735375-3"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c6aabff72e5d672c"
+          }
+        ],
+        "sku": "8735375-M"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-11-19",
     "categorias": [
       "mochila-infantil"
@@ -86920,6 +87250,287 @@
           }
         ],
         "sku": "5453132-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 47 x 31 x 14 cm",
+    "id": "mochila-grande-impermeable",
+    "nombre": "mochila grande impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8535344"
+    },
+    "precio": 235000,
+    "variantes": [
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/cbf3108d2ef7b3e3"
+          }
+        ],
+        "sku": "8535344-A"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/294e94f48970d2d5"
+          }
+        ],
+        "sku": "8535344-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f71f2007f19b29f0"
+          }
+        ],
+        "sku": "8535344-9"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7ece3291bfbf0a84"
+          }
+        ],
+        "sku": "8535344-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 45 x 30 x 13 cm",
+    "id": "mochila-grande-impermeable-2",
+    "nombre": "mochila grande impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8535345"
+    },
+    "precio": 195000,
+    "variantes": [
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/385bf5b3a549d411"
+          }
+        ],
+        "sku": "8535345-9"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5508938ee0d5ad47"
+          }
+        ],
+        "sku": "8535345-3"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/4aacaedfa53ffdfc"
+          }
+        ],
+        "sku": "8535345-A"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/caffc1b29d0e1405"
+          }
+        ],
+        "sku": "8535345-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 45 x 28 x 12 cm",
+    "id": "mochila-grande-impermeable-3",
+    "nombre": "mochila grande impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8586276"
+    },
+    "precio": 275000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/430f28b89feff095"
+          }
+        ],
+        "sku": "8586276-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 41 x 31 x 13 cm",
+    "id": "mochila-grande-impermeable-4",
+    "nombre": "mochila grande impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8586277"
+    },
+    "precio": 275000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/88b11df44f22ea6c"
+          }
+        ],
+        "sku": "8586277-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 43 x 29 x 11 cm",
+    "id": "mochila-grande-impermeable-5",
+    "nombre": "mochila grande impermeable",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8586278"
+    },
+    "precio": 275000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3b99ab09e39cf88f"
+          }
+        ],
+        "sku": "8586278-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 55 x 29 x 14 cm",
+    "id": "mochila-grande-porta-notebook",
+    "nombre": "mochila grande porta notebook",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8135452"
+    },
+    "precio": 248000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5e722dd3b0979b4a"
+          }
+        ],
+        "sku": "8135452-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochila-para-notebook"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 51 x 30 x 16 cm",
+    "id": "mochila-grande-porta-notebook-2",
+    "nombre": "mochila grande porta notebook",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8135453"
+    },
+    "precio": 248000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c9f9ba0be76a6e6f"
+          }
+        ],
+        "sku": "8135453-3"
       }
     ]
   },
@@ -90694,6 +91305,74 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochilas"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 36 x 32 x 13 cm",
+    "id": "mochila-mediana-unisex",
+    "nombre": "mochila mediana unisex",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "8135341"
+    },
+    "precio": 179000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a2e4a6d1ece797a7"
+          }
+        ],
+        "sku": "8135341-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/87160f4b2e274ee5"
+          }
+        ],
+        "sku": "8135341-9X"
+      },
+      {
+        "color": "Gris",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/10056b1f7f53e8a4"
+          }
+        ],
+        "sku": "8135341-2"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7987ee93e61cb8d4"
+          }
+        ],
+        "sku": "8135341-A"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-10",
     "categorias": [
       "mochila-infantil"
@@ -91488,6 +92167,61 @@
           }
         ],
         "sku": "5551260-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "mochilas"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 33 x 21 x 9 cm",
+    "id": "mochila-pequena-unisex",
+    "nombre": "mochila pequeña unisex",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "6535352"
+    },
+    "precio": 145000,
+    "variantes": [
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/afec18b99c40e6ec"
+          }
+        ],
+        "sku": "6535352-A"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7bfc77e56cf12dd8"
+          }
+        ],
+        "sku": "6535352-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/45b9351b9640ec6c"
+          }
+        ],
+        "sku": "6535352-9"
       }
     ]
   },
