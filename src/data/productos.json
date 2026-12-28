@@ -14482,6 +14482,969 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 11 x 11 x 2 cm",
+    "id": "billetera-dama-10",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515309"
+    },
+    "precio": 110000,
+    "variantes": [
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/42fc889e38168055"
+          }
+        ],
+        "sku": "2515309-E"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/163bd6cd027e3580"
+          }
+        ],
+        "sku": "2515309-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0b8a709693758f92"
+          }
+        ],
+        "sku": "2515309-L"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/887c274d57dabf27"
+          }
+        ],
+        "sku": "2515309-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f2192c10ad0275c5"
+          }
+        ],
+        "sku": "2515309-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f62139b6d107e00c"
+          }
+        ],
+        "sku": "2515309-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a871c27011f438da"
+          }
+        ],
+        "sku": "2515309-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 8 x 12 x 4 cm",
+    "id": "billetera-dama-11",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515310"
+    },
+    "precio": 108000,
+    "variantes": [
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e6aa4953303ecdc4"
+          }
+        ],
+        "sku": "2515310-B"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3e046f3ddda97078"
+          }
+        ],
+        "sku": "2515310-L"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/5e4df96379bc1efc"
+          }
+        ],
+        "sku": "2515310-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/eeb9f5b780f1c456"
+          }
+        ],
+        "sku": "2515310-E"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/61c0edc3ebbdcf74"
+          }
+        ],
+        "sku": "2515310-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b81d986f54816b2b"
+          }
+        ],
+        "sku": "2515310-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0ae8050d0d0b704f"
+          }
+        ],
+        "sku": "2515310-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 10 x 13 x 2 cm",
+    "id": "billetera-dama-12",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515311"
+    },
+    "precio": 105000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/98998c5cfb27d9de"
+          }
+        ],
+        "sku": "2515311-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ee32320793c782bc"
+          }
+        ],
+        "sku": "2515311-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/909128b66b24bd44"
+          }
+        ],
+        "sku": "2515311-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/39c3b7daae7a3c0d"
+          }
+        ],
+        "sku": "2515311-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ba5a180600e0f7db"
+          }
+        ],
+        "sku": "2515311-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a002a208271ce8b1"
+          }
+        ],
+        "sku": "2515311-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f0ac6cd95aff729d"
+          }
+        ],
+        "sku": "2515311-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 10 x 15 x 2 cm",
+    "id": "billetera-dama-13",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515312"
+    },
+    "precio": 105000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2403ab6187ced70a"
+          }
+        ],
+        "sku": "2515312-P"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a577831f923e4ccc"
+          }
+        ],
+        "sku": "2515312-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8c53a86bbca82785"
+          }
+        ],
+        "sku": "2515312-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e2d160f7c5394f5e"
+          }
+        ],
+        "sku": "2515312-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/870532c804868757"
+          }
+        ],
+        "sku": "2515312-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ec1adc97844125fd"
+          }
+        ],
+        "sku": "2515312-R"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/228f6a401cc1183e"
+          }
+        ],
+        "sku": "2515312-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 9 x 19 x 2 cm",
+    "id": "billetera-dama-14",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515313"
+    },
+    "precio": 110000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b2d6047559d93a76"
+          }
+        ],
+        "sku": "2515313-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bc9224eba240a507"
+          }
+        ],
+        "sku": "2515313-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/256d6cfae52fbad3"
+          }
+        ],
+        "sku": "2515313-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/385a50abd1c3d587"
+          }
+        ],
+        "sku": "2515313-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/56ad7c290b4fe2dc"
+          }
+        ],
+        "sku": "2515313-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/b033a8bcf89fc53e"
+          }
+        ],
+        "sku": "2515313-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/98c5dac60bca443f"
+          }
+        ],
+        "sku": "2515313-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 10 x 19 x 3 cm",
+    "id": "billetera-dama-15",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515314"
+    },
+    "precio": 115000,
+    "variantes": [
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bba4463096021ba3"
+          }
+        ],
+        "sku": "2515314-R"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/80850bf827a0f094"
+          }
+        ],
+        "sku": "2515314-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c58f35ebe2de786e"
+          }
+        ],
+        "sku": "2515314-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c115ea76bcae0133"
+          }
+        ],
+        "sku": "2515314-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/74154ddae1f75731"
+          }
+        ],
+        "sku": "2515314-B"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9e5389ff1db4fceb"
+          }
+        ],
+        "sku": "2515314-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/118df5f5349f3dd5"
+          }
+        ],
+        "sku": "2515314-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 9 x 19 x 3 cm",
+    "id": "billetera-dama-16",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515315"
+    },
+    "precio": 110000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/ad79b6f3ecdbce7d"
+          }
+        ],
+        "sku": "2515315-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/2660f251b0e82126"
+          }
+        ],
+        "sku": "2515315-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e76b1526dedd0dd7"
+          }
+        ],
+        "sku": "2515315-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/caa8dba0e8b0d737"
+          }
+        ],
+        "sku": "2515315-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/513039699dc1c47b"
+          }
+        ],
+        "sku": "2515315-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/7316d0aa179d1357"
+          }
+        ],
+        "sku": "2515315-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/505ab6248d80e97b"
+          }
+        ],
+        "sku": "2515315-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 9 x 13 x 3 cm",
+    "id": "billetera-dama-17",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515316"
+    },
+    "precio": 108000,
+    "variantes": [
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f98e2623d702077a"
+          }
+        ],
+        "sku": "2515316-G"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/8d14308585fe0fbe"
+          }
+        ],
+        "sku": "2515316-L"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a75e250555b1bd38"
+          }
+        ],
+        "sku": "2515316-3"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/9db522fb83fee2df"
+          }
+        ],
+        "sku": "2515316-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/06c17927f7fb1b15"
+          }
+        ],
+        "sku": "2515316-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/aeed226e8c8f353f"
+          }
+        ],
+        "sku": "2515316-R"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/6b09b11a6fbbfbc3"
+          }
+        ],
+        "sku": "2515316-P"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 12 x 22 x 2 cm",
+    "id": "billetera-dama-18",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515317"
+    },
+    "precio": 110000,
+    "variantes": [
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0881754530bef01f"
+          }
+        ],
+        "sku": "2515317-P"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a8ce56b82367d0b5"
+          }
+        ],
+        "sku": "2515317-3"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/250c894577781c7c"
+          }
+        ],
+        "sku": "2515317-L"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/f4b8232adac30f51"
+          }
+        ],
+        "sku": "2515317-E"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/35f8e5938d42dc35"
+          }
+        ],
+        "sku": "2515317-B"
+      },
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/07db35d0cf62529d"
+          }
+        ],
+        "sku": "2515317-R"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/bc909b9df104827b"
+          }
+        ],
+        "sku": "2515317-G"
+      }
+    ]
+  },
+  {
     "activo": false,
     "actualizado": "2026-11-09",
     "categorias": [
@@ -14686,6 +15649,113 @@
           }
         ],
         "sku": "2715305-9"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "billeteras"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 9 x 14 x 2 cm",
+    "id": "billetera-dama-9",
+    "nombre": "billetera dama",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "2515308"
+    },
+    "precio": 96000,
+    "variantes": [
+      {
+        "color": "Rojo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/aa78d6e468306e7b"
+          }
+        ],
+        "sku": "2515308-R"
+      },
+      {
+        "color": "Crema",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/1ffd2d49122277ab"
+          }
+        ],
+        "sku": "2515308-E"
+      },
+      {
+        "color": "Amarillo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/a43e19c2bfbecf7e"
+          }
+        ],
+        "sku": "2515308-L"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/60504ca09c4811e8"
+          }
+        ],
+        "sku": "2515308-3"
+      },
+      {
+        "color": "Marrón",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c66398b50eb341b4"
+          }
+        ],
+        "sku": "2515308-B"
+      },
+      {
+        "color": "Rosado",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/717264890954c92b"
+          }
+        ],
+        "sku": "2515308-P"
+      },
+      {
+        "color": "Verde Olivo",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e85c00197be79a58"
+          }
+        ],
+        "sku": "2515308-G"
       }
     ]
   },
@@ -94542,6 +95612,216 @@
     ]
   },
   {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 14 x 25 x 8 cm",
+    "id": "neceser-para-hombre",
+    "nombre": "neceser para hombre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1535346"
+    },
+    "precio": 105000,
+    "variantes": [
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/0be5170cc2419152"
+          }
+        ],
+        "sku": "1535346-9"
+      },
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/d4fdf4dc8e1787c1"
+          }
+        ],
+        "sku": "1535346-3"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/cfc9157465d8519c"
+          }
+        ],
+        "sku": "1535346-A"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/3be025f8d0d0a60d"
+          }
+        ],
+        "sku": "1535346-M"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 13 x 24 x 9 cm",
+    "id": "neceser-para-hombre-2",
+    "nombre": "neceser para hombre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1535354"
+    },
+    "precio": 105000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/10c1c12f1ffd75b5"
+          }
+        ],
+        "sku": "1535354-3"
+      },
+      {
+        "color": "Azul",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/991c0b48247d55d1"
+          }
+        ],
+        "sku": "1535354-9"
+      },
+      {
+        "color": "Verde Oscuro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/086d2f248b42ed0b"
+          }
+        ],
+        "sku": "1535354-A"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 14 x 28 x 10 cm",
+    "id": "neceser-para-hombre-3",
+    "nombre": "neceser para hombre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1586279"
+    },
+    "precio": 125000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/953d050cc4fa36fb"
+          }
+        ],
+        "sku": "1586279-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 14 x 26 x 9 cm",
+    "id": "neceser-para-hombre-4",
+    "nombre": "neceser para hombre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1586280"
+    },
+    "precio": 128000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/038022814cdfe165"
+          }
+        ],
+        "sku": "1586280-3"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 15 x 25 x 10 cm",
+    "id": "neceser-para-hombre-5",
+    "nombre": "neceser para hombre",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1586281"
+    },
+    "precio": 158000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/13787a8e2b6bc61d"
+          }
+        ],
+        "sku": "1586281-3"
+      }
+    ]
+  },
+  {
     "actualizado": "2026-09-09",
     "categorias": [
       "necessaires"
@@ -94606,6 +95886,48 @@
           }
         ],
         "sku": "1185605-G"
+      }
+    ]
+  },
+  {
+    "actualizado": "2026-12-28",
+    "categorias": [
+      "necessaires"
+    ],
+    "descripcion": "Medidas aprox. (alto x largo x ancho): 11 x 23 x 4 cm",
+    "id": "neceser-unisex-2",
+    "nombre": "neceser unisex",
+    "origen": {
+      "proveedor": "chenson",
+      "ref": "1735376"
+    },
+    "precio": 95000,
+    "variantes": [
+      {
+        "color": "Negro",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/c2cdde1bfa3b5225"
+          }
+        ],
+        "sku": "1735376-3"
+      },
+      {
+        "color": "Vino",
+        "imagenes": [
+          {
+            "anchos": [
+              300,
+              600
+            ],
+            "base": "catalogo/e7c32209ce8f57c2"
+          }
+        ],
+        "sku": "1735376-M"
       }
     ]
   },
